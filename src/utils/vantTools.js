@@ -1,0 +1,92 @@
+import Vue from 'vue'
+import {
+  Button,
+  NavBar,
+  Icon,
+  PullRefresh,
+  Tab,
+  Tabs,
+  Badge,
+  Skeleton,
+  Cell,
+  List,
+  Sticky,
+  Form,
+  Field,
+  Picker,
+  Popup,
+  Uploader,
+  NoticeBar,
+  Step,
+  Steps,
+  Rate,
+  DatetimePicker,
+  Empty,
+  ImagePreview,
+  Image,
+  Calendar,
+  CheckboxGroup,
+  Checkbox,
+  Search,
+  Tag,
+  Swipe,
+  SwipeItem,
+  Dialog,
+  Lazyload,
+  Collapse,
+  CollapseItem,
+  RadioGroup,
+  Radio,
+  Area,
+  Overlay,
+  Divider,
+  Progress,
+  Tabbar,
+  TabbarItem,
+  Switch,
+} from 'vant'
+
+Vue.use(Tabbar)
+Vue.use(TabbarItem)
+Vue.use(Button)
+Vue.use(NavBar)
+Vue.use(Icon)
+Vue.use(PullRefresh)
+Vue.use(Tab)
+Vue.use(Tabs)
+Vue.use(Badge)
+Vue.use(Skeleton)
+Vue.use(Cell)
+Vue.use(List)
+Vue.use(Sticky)
+Vue.use(Form)
+Vue.use(Field)
+Vue.use(Picker)
+Vue.use(Uploader)
+Vue.use(Popup)
+Vue.use(NoticeBar)
+Vue.use(Step)
+Vue.use(Steps)
+Vue.use(Rate)
+Vue.use(DatetimePicker)
+Vue.use(Empty)
+Vue.use(ImagePreview)
+Vue.use(Image)
+Vue.use(Calendar)
+Vue.use(CheckboxGroup)
+Vue.use(Checkbox)
+Vue.use(Search)
+Vue.use(Tag)
+Vue.use(Swipe)
+Vue.use(SwipeItem)
+Vue.use(Dialog)
+Vue.use(Collapse)
+Vue.use(CollapseItem)
+Vue.use(Lazyload)
+Vue.use(RadioGroup)
+Vue.use(Radio)
+Vue.use(Area)
+Vue.use(Overlay)
+Vue.use(Divider)
+Vue.use(Progress)
+Vue.use(Switch)

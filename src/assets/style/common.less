@@ -1,0 +1,128 @@
+html,
+body,
+#app {
+  height: 100%;
+  width: 100%;
+  //text-align: left;
+  z-index: 9999;
+}
+
+.bu_home {
+  background: rgba(234, 232, 232, 0.4);
+  height: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+span {
+  margin: 0;
+  padding: 0;
+}
+
+.container_content {
+  height: 100%;
+  overflow: auto;
+}
+
+::v-deep .van-info {
+  right: -5px;
+}
+
+.problem-item {
+  //background: #FFFFFF;
+  .problem_user,
+  .problem_desc {
+    background: #ffffff;
+  }
+
+  .custom-title {
+    color: #34cc5f;
+  }
+
+  .problem_user {
+    display: flex;
+    align-items: center;
+    border-bottom: #ddd 1px solid;
+    text-align: left;
+
+    .left_user {
+      width: 60%;
+      display: flex;
+      align-items: center;
+      text-align: left;
+    }
+
+    .avtar {
+      padding: 15px;
+    }
+
+    .unit {
+      color: rgba(16, 16, 16, 0.37);
+      font-size: 12px;
+    }
+
+    .status {
+      font-size: 14px;
+      color: #07c160;
+      width: 30%;
+      text-align: right;
+      padding-right: 15px;
+    }
+
+    .time {
+      padding-right: 10px;
+      font-size: 14px;
+      width: 40%;
+      text-align: right;
+      color: rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  .problem_desc {
+    font-size: 14px;
+    padding: 15px 15px 10px 15px;
+    text-align: left;
+
+    .desc_item {
+      display: flex;
+      padding-top: 5px;
+      padding-bottom: 5px;
+    }
+
+    .desc_title {
+      width: 100px;
+      color: rgba(16, 16, 16, 0.37);
+    }
+
+    .desc_val {
+      width: calc(100% - 80px);
+      word-break: break-all;
+      .rich_text {
+        width: 100%;
+        //max-height: 100px;
+        overflow: auto;
+      }
+    }
+  }
+
+  .list_btn {
+    border-bottom: #ddd 1px solid;
+    border-top: #ddd 1px solid;
+  }
+}
+
+.success_txt {
+  color: #07c160;
+}
+
+.left_cell {
+  text-align: left;
+}
+
+.van-cell--required::before {
+  left: 5px !important;
+}

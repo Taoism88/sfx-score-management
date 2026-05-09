@@ -18,8 +18,6 @@
       <div class="rightPart">
         <div class="toSearch" @click="cardClick('我要查')"></div>
         <div class="toAsk" @click="cardClick('我要问')"></div>
-        <!-- <Card class="toSearch" title="我要查" @cardClick="cardClick"></Card>
-        <Card class="toAsk" title="我要问" @cardClick="cardClick"></Card> -->
       </div>
     </div>
 
@@ -40,7 +38,7 @@ export default {
   data() {
     //这里存放数据
     return {
-      user: {},
+      user: {}
     }
   },
   //监听属性 类似于data概念
@@ -53,7 +51,7 @@ export default {
       const userDetail = JSON.parse(sessionStorage.getItem('userDetail'))
       this.user = {
         name: userDetail?.nickName || '',
-        dept: userDetail?.dept?.deptName || '',
+        dept: userDetail?.dept?.deptName || ''
       }
     },
     cardClick(param) {
@@ -63,7 +61,7 @@ export default {
       } else if (param === '我要查') {
         this.$router.push({ path: '/searchPage' })
       }
-    },
+    }
   },
   //生命周期 - 创建完成（可以访问当前this实例）
   created() {},
@@ -77,7 +75,7 @@ export default {
   updated() {}, //生命周期 - 更新之后
   beforeDestroy() {}, //生命周期 - 销毁之前
   destroyed() {}, //生命周期 - 销毁完成
-  activated() {}, //如果页面有keep-alive缓存功能，这个函数会触发
+  activated() {} //如果页面有keep-alive缓存功能，这个函数会触发
 }
 </script>
 <style scoped lang="less">

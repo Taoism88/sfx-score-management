@@ -4,7 +4,7 @@ import TodoList from '../views/shyb/todoList.vue'
 
 export default {
   home: {
-    component: () => import('../views/ebHome.vue')
+    component: () => import('../views/pointsHome.vue')
   },
   appIndex: {
     component: () => import('../views/appIndex.vue')

@@ -8,7 +8,7 @@ module.exports = {
   outputDir: 'sharedApp_test',
   chainWebpack: (config) => {
     config.plugin('html').tap((args) => {
-      args[0].title = '共享服务大厅'
+      args[0].title = '商飞行积分管理系统'
       return args
     })
   },
@@ -21,12 +21,12 @@ module.exports = {
       '/oauth2': {
         target: 'https://comac.e.lanxin.cn/',
         secure: false,
-        changeOrigin: true,
+        changeOrigin: true
       },
       '/v1': {
         target: 'https://comac.e.lanxin.cn/',
         secure: false,
-        changeOrigin: true,
+        changeOrigin: true
       },
       // '/': {
       //   target: `https://comac-f.e.lanxin.cn/`,
@@ -41,17 +41,17 @@ module.exports = {
         secure: false, // 如果是https接口，需要配置这个参数
         changeOrigin: true, //是否跨域
         pathRewrite: {
-          ['^' + '/test_api']: '',
+          ['^' + '/test_api']: ''
           // '/sharedApp_prd': '/',
           // pathRewrite: { ['^' + process.env.VUE_APP_BASE_API]: '' }, // 重定向路径
-        },
-      },
+        }
+      }
       // [process.env.VUE_APP_BASE_API]: {
       //   target: `http://10.210.152.186:8090`,
       //   changeOrigin: true,
       //   pathRewrite: { ['^' + process.env.VUE_APP_BASE_API]: '' }, // 重定向路径
       // },
     },
-    disableHostCheck: true,
-  },
+    disableHostCheck: true
+  }
 }

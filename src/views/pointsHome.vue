@@ -1,0 +1,337 @@
+<template>
+  <div class="points-home">
+    <!-- 顶部导航栏 -->
+    <van-nav-bar
+      title="我的积分"
+      left-arrow
+      @click-left="onBack"
+      class="custom-nav"
+    >
+      <template #right>
+        <span class="nav-rule">规则</span>
+      </template>
+    </van-nav-bar>
+
+    <!-- 顶部用户信息区域 -->
+    <div class="header-section">
+      <div class="user-info">
+        <van-image
+          round
+          width="50px"
+          height="50px"
+          src="https://img01.yzcdn.cn/vant/cat.jpeg"
+          class="avatar"
+        />
+        <span class="username">胡宇涵</span>
+      </div>
+      <!-- 右侧飞机吉祥物占位 -->
+      <div class="mascot">
+        <img src="https://img01.yzcdn.cn/vant/apple-1.jpg" alt="mascot" />
+      </div>
+    </div>
+
+    <!-- 积分卡片 -->
+    <div class="points-card">
+      <div class="card-title">
+        <van-icon name="star" color="#FFD700" size="25" />
+        <div style="font-size: 16px; padding-left: 10px">我的积分</div>
+      </div>
+      <div class="points-value">100</div>
+      <div class="bill-link" @click="toBill">
+        积分账单 <van-icon name="arrow" />
+      </div>
+    </div>
+
+    <!-- 内容区域 -->
+    <div class="content-body">
+      <!-- 积分获取 -->
+      <!-- 积分获取 -->
+      <div class="section-title">积分获取</div>
+      <div class="task-scroll-wrapper">
+        <div class="task-list">
+          <!-- 第一个卡片 -->
+          <div class="task-card">
+            <div class="task-content">
+              <div class="task-icon yellow">
+                <van-icon name="audio" color="#F4C042" size="24" />
+              </div>
+              <div class="task-info">
+                <div class="task-name">反馈得积分</div>
+                <div class="task-desc">有效反馈被采纳得积分</div>
+              </div>
+            </div>
+            <van-button size="mini" round type="info" class="task-btn"
+              >去完成</van-button
+            >
+          </div>
+
+          <!-- 第二个卡片 -->
+          <div class="task-card">
+            <div class="task-content">
+              <div class="task-icon pink">
+                <van-icon name="notes-o" color="#EE8A8B" size="24" />
+              </div>
+              <div class="task-info">
+                <div class="task-name">填写问卷得积分</div>
+                <div class="task-desc">填写调查问卷得积分</div>
+              </div>
+            </div>
+            <van-button size="mini" round type="info" class="task-btn"
+              >去完成</van-button
+            >
+          </div>
+
+          <!-- 预留第三个卡片用于测试滑动效果 -->
+          <div class="task-card">
+            <div class="task-content">
+              <div class="task-icon blue">
+                <van-icon name="passed" color="#4A90E2" size="24" />
+              </div>
+              <div class="task-info">
+                <div class="task-name">每日签到</div>
+                <div class="task-desc">连续签到奖励翻倍</div>
+              </div>
+            </div>
+            <van-button size="mini" round type="info" class="task-btn"
+              >去完成</van-button
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- 热门活动 -->
+      <div class="section-title">热门活动</div>
+      <div class="activity-grid">
+        <div class="activity-card"></div>
+        <div class="activity-card"></div>
+      </div>
+    </div>
+    <div class="about-link" @click="goAboutUs">
+      <van-icon
+        name="info"
+        size="16"
+        color="#1989fa"
+        style="margin-right: 6px"
+      />
+      关于我们
+    </div>
+  </div>
+</template>
+
+<script>
+export default {
+  methods: {
+    goAboutUs() {
+      this.$router.push({ path: '/aboutUs' })
+    },
+    onBack() {
+      console.log('返回')
+    },
+    toBill() {
+      this.$router.push('/pointsBill') // 假设路由路径
+    }
+  }
+}
+</script>
+
+<style scoped lang="less">
+.points-home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: linear-gradient(to bottom, #bde9ff 0%, #bde9ff 30%, #f7f8fa 50%);
+  .custom-nav {
+    background: transparent !important;
+  }
+  .custom-nav /deep/ .van-nav-bar__title {
+    color: #333;
+    font-weight: bold;
+  }
+  .nav-rule {
+    font-size: 14px;
+    color: #333;
+  }
+  .header-section {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    .user-info {
+      display: flex;
+      align-items: center;
+    }
+    .avatar {
+      border: 2px solid #fff;
+      border-radius: 8px; /* 还原图中的圆角头像 */
+    }
+    .username {
+      margin-left: 12px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .mascot img {
+      width: 120px;
+      height: auto;
+    }
+  }
+  .points-card {
+    margin: 0 16px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    position: relative;
+    z-index: 1;
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      font-size: 15px;
+      font-weight: bold;
+    }
+    .card-title span {
+      margin-left: 5px;
+    }
+    .points-value {
+      font-size: 36px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+    .bill-link {
+      font-size: 16px;
+      font-weight: bold;
+      color: #999;
+      display: flex;
+      align-items: center;
+    }
+  }
+  .content-body {
+    padding: 20px 16px;
+    background: #fff;
+    margin-top: 10px; /* 衔接效果 */
+    border-radius: 20px 20px 0 0;
+    height: 100%;
+
+    .section-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+
+    /* 隐藏滚动条但保留滑动功能 */
+    .task-scroll-wrapper::-webkit-scrollbar {
+      display: none;
+    }
+
+    .task-scroll-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      /* 开启移动端弹性滚动 */
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 24px;
+    }
+
+    .task-list {
+      display: flex;
+      /* 关键：右侧留出 padding，确保最后一个卡片滑到底时不会紧贴边缘 */
+      padding: 4px 16px 12px 0;
+      /* 这里的 flex-nowrap 强制不换行 */
+      flex-wrap: nowrap;
+    }
+
+    .task-card {
+      /* 关键：设置固定宽度或基础宽度，通过宽度控制第二个卡片的露出比例 */
+      flex: 0 0 240px;
+      background: #fff;
+      border: 1px solid #f0f2f5;
+      border-radius: 12px;
+      padding: 12px;
+      margin-right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .task-content {
+      display: flex;
+      align-items: center;
+    }
+
+    .task-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+
+    .task-icon.yellow {
+      background: #fff9e6;
+    }
+    .task-icon.pink {
+      background: #ffebec;
+    }
+    .task-icon.blue {
+      background: #ebf3ff;
+    }
+
+    .task-name {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      white-space: nowrap;
+    }
+
+    .task-desc {
+      font-size: 11px;
+      color: #999;
+      line-height: 1.2;
+      /* 防止描述文字过长换行撑开高度 */
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .task-btn {
+      background-color: #1989fa;
+      border: none;
+      height: 22px;
+      padding: 0 10px;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .activity-card {
+      height: 100px;
+      background: #f7f8fa;
+      border-radius: 12px;
+    }
+  }
+}
+
+.about-link {
+  position: absolute;
+  bottom: 20px; /* 距离底部 20px 可调 */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #1989fa;
+  transition: color 0.2s;
+}
+</style>

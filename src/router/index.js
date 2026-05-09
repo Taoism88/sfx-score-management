@@ -1,6 +1,6 @@
 import Vue from 'vue'
 import Router from 'vue-router'
-import Home from '../views/ebHome.vue'
+import Home from '../views/pointsHome.vue'
 import myIndex from '@/views/myIndex'
 
 Vue.use(Router)
@@ -8,16 +8,16 @@ Vue.use(Router)
 export default new Router({
   // mode: 'history',
   routes: [
-    // {
-    //   path: '/',
-    //   name: '主页',
-    //   component: Home,
-    //   meta: {
-    //     title: '主页',
-    //     showRight: true,
-    //     showTab: true
-    //   }
-    // },
+    {
+      path: '/',
+      name: '积分管理系统',
+      component: Home,
+      meta: {
+        title: '积分管理系统',
+        showRight: true,
+        showTab: true
+      }
+    },
     {
       path: '/home',
       name: '共享服务大厅',
@@ -25,8 +25,36 @@ export default new Router({
       meta: {
         title: '共享服务大厅',
         showRight: true,
-        showTab: true,
-      },
+        showTab: true
+      }
+    },
+    {
+      path: '/aboutUs',
+      name: '关于我们',
+      component: () => import('../views/sharedPlatform/aboutUs.vue'),
+      meta: {
+        title: '关于商飞行积分管理系统',
+        showRight: true,
+        showTab: true
+      }
+    },
+    {
+      path: '/pointsBill',
+      name: '关于我们',
+      component: () => import('../views/sharedPlatform/pointsBill.vue'),
+      meta: {
+        title: '积分收支记录',
+        showRight: true,
+        showTab: true
+      }
+    },
+    {
+      path: '/versionHistory',
+      component: () =>
+        import('../views/sharedPlatform/component/versionHistory.vue'),
+      meta: {
+        title: '历史版本记录'
+      }
     },
     {
       path: '/myIndex',
@@ -36,8 +64,8 @@ export default new Router({
       meta: {
         title: '我的',
         showRight: true,
-        showTab: true,
-      },
+        showTab: true
+      }
     },
     {
       path: '/blank',
@@ -45,167 +73,166 @@ export default new Router({
       meta: {
         showRight: true,
         title: '登录中...',
-        showTab: false,
+        showTab: false
       },
       component: () => import('@/views/blank'),
-      children: [],
+      children: []
     },
     {
       path: '/softwarePromise',
       component: () => import('../views/shyb/softwarePromise.vue'),
       meta: {
         auth: true,
-        showTab: false,
-      },
+        showTab: false
+      }
     },
     {
       path: '/zfbzHome',
       component: () => import('../views/shyb/zfbz/home.vue'),
       meta: {
         auth: true,
-        showTab: false,
-      },
+        showTab: false
+      }
     },
     {
       path: '/zfbzApply',
       component: () => import('../views/shyb/zfbz/addApply.vue'),
       meta: {
         auth: true,
-        showTab: false,
-      },
+        showTab: false
+      }
     },
     {
       path: '/approveDetail',
       component: () => import('../views/shyb/ebRecordDetail.vue'),
       meta: {
         auth: true,
-        showTab: false,
-      },
+        showTab: false
+      }
     },
     {
       path: '/weekPaperDetail',
       component: () => import('../views/shyb/weekPaperDetail.vue'),
       meta: {
         auth: true,
-        showTab: false,
-      },
+        showTab: false
+      }
     },
     {
       path: '/weekPaperWatchDetail',
       component: () => import('../views/shyb/weekPaperWatchDetail.vue'),
       meta: {
         auth: true,
-        showTab: false,
-      },
+        showTab: false
+      }
     },
     {
       path: '/ebRecordDetail',
       component: () => import('../views/shyb/ebRecordDetail.vue'),
       meta: {
         auth: true,
-        showTab: false,
-      },
+        showTab: false
+      }
     },
     {
       path: '/condolenceMoneyApply',
       component: () => import('../views/shyb/condolenceMoneyApply.vue'),
       meta: {
         auth: true,
-        showTab: false,
-      },
+        showTab: false
+      }
     },
     {
       path: '/carApply',
       component: () => import('../views/shyb/carApply.vue'),
       meta: {
         auth: true,
-        showTab: false,
-      },
+        showTab: false
+      }
     },
     {
       path: '/fixedPhoneApply',
       component: () => import('../views/shyb/fixedPhoneApply.vue'),
       meta: {
         auth: true,
-        showTab: false,
-      },
+        showTab: false
+      }
     },
     {
       path: '/telephoneApply',
       component: () => import('../views/shyb/telephoneApply.vue'),
       meta: {
         auth: true,
-        showTab: false,
-      },
+        showTab: false
+      }
     },
     {
       path: '/officeSealApply',
-      component: () => import('../views/shyb/officeSealApply.vue'),
+      component: () => import('../views/shyb/officeSealApply.vue')
     },
     {
       path: '/unionSealApply',
-      component: () => import('../views/shyb/unionSealApply.vue'),
+      component: () => import('../views/shyb/unionSealApply.vue')
     },
     // 运营
     {
       path: '/operationManage',
-      component: () => import('../views/shyb/operationManage/index.vue'),
+      component: () => import('../views/shyb/operationManage/index.vue')
     },
     // 服务大厅-我要办
     {
       path: '/myTask',
-      component: () => import('../views/sharedPlatform/myTask.vue'),
+      component: () => import('../views/sharedPlatform/myTask.vue')
     },
     {
       path: '/searchPage',
-      component: () => import('../views/sharedPlatform/searchPage.vue'),
+      component: () => import('../views/sharedPlatform/searchPage.vue')
     },
     {
       path: '/officeRoom',
-      component: () => import('../views/sharedPlatform/form/officeRoom.vue'),
+      component: () => import('../views/sharedPlatform/form/officeRoom.vue')
     },
     {
       path: '/keyAllocation',
-      component: () => import('../views/sharedPlatform/form/keyAllocation.vue'),
+      component: () => import('../views/sharedPlatform/form/keyAllocation.vue')
     },
     {
       path: '/mediaForm',
-      component: () => import('../views/sharedPlatform/form/mediaForm.vue'),
+      component: () => import('../views/sharedPlatform/form/mediaForm.vue')
     },
     {
       path: '/promoItem',
-      component: () => import('../views/sharedPlatform/form/promoItem.vue'),
+      component: () => import('../views/sharedPlatform/form/promoItem.vue')
     },
     {
       path: '/itemExitForm',
-      component: () => import('../views/sharedPlatform/form/itemExitForm.vue'),
+      component: () => import('../views/sharedPlatform/form/itemExitForm.vue')
     },
     {
       path: '/AddItem',
-      component: () => import('../views/sharedPlatform/component/AddItem.vue'),
+      component: () => import('../views/sharedPlatform/component/AddItem.vue')
     },
     {
       path: '/detailPage',
-      component: () => import('../views/sharedPlatform/form/detailPage.vue'),
+      component: () => import('../views/sharedPlatform/form/detailPage.vue')
     },
     {
       path: '/shiftRoom',
-      component: () => import('../views/sharedPlatform/form/shiftRoom.vue'),
+      component: () => import('../views/sharedPlatform/form/shiftRoom.vue')
     },
     {
       path: '/buildingRepair',
-      component: () =>
-        import('../views/sharedPlatform/form/buildingRepair.vue'),
+      component: () => import('../views/sharedPlatform/form/buildingRepair.vue')
     },
     {
       path: '/dailyRepair',
-      component: () => import('../views/sharedPlatform/form/dailyRepair.vue'),
+      component: () => import('../views/sharedPlatform/form/dailyRepair.vue')
     },
     {
       path: '/approveCommit',
-      component: () => import('../views/sharedPlatform/form/approveCommit.vue'),
-    },
-  ],
+      component: () => import('../views/sharedPlatform/form/approveCommit.vue')
+    }
+  ]
 })
 
 //获取原型对象上的push函数

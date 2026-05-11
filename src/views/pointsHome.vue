@@ -1,3 +1,4 @@
+<!-- 商飞行积分管理系统首页 -->
 <template>
   <div class="points-home">
     <!-- 顶部导航栏 -->
@@ -19,14 +20,14 @@
           round
           width="50px"
           height="50px"
-          src="https://img01.yzcdn.cn/vant/cat.jpeg"
+          :src="require('@/assets/images/darkFeibao.png')"
           class="avatar"
         />
         <span class="username">胡宇涵</span>
       </div>
       <!-- 右侧飞机吉祥物占位 -->
       <div class="mascot">
-        <img src="https://img01.yzcdn.cn/vant/apple-1.jpg" alt="mascot" />
+        <img :src="require('@/assets/images/feibao.png')" alt="mascot" />
       </div>
     </div>
 
@@ -45,12 +46,12 @@
     <!-- 内容区域 -->
     <div class="content-body">
       <!-- 积分获取 -->
-      <!-- 积分获取 -->
+
       <div class="section-title">积分获取</div>
       <div class="task-scroll-wrapper">
         <div class="task-list">
           <!-- 第一个卡片 -->
-          <div class="task-card">
+          <div class="task-card" @click="toFeedback()">
             <div class="task-content">
               <div class="task-icon yellow">
                 <van-icon name="audio" color="#F4C042" size="24" />
@@ -102,8 +103,8 @@
       <!-- 热门活动 -->
       <div class="section-title">热门活动</div>
       <div class="activity-grid">
-        <div class="activity-card"></div>
-        <div class="activity-card"></div>
+        <div class="activity-card">敬请期待</div>
+        <!-- <div class="activity-card"></div> -->
       </div>
     </div>
     <div class="about-link" @click="goAboutUs">
@@ -129,6 +130,9 @@ export default {
     },
     toBill() {
       this.$router.push('/pointsBill') // 假设路由路径
+    },
+    toFeedback() {
+      this.$router.push('/feedbackHome') // 假设路由路径
     }
   }
 }
@@ -316,6 +320,10 @@ export default {
       gap: 12px;
     }
     .activity-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
       height: 100px;
       background: #f7f8fa;
       border-radius: 12px;

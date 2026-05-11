@@ -5,7 +5,7 @@ module.exports = {
   publicPath: process.env['VUE_APP_BASE_API'],
 
   // 在npm run build 或 yarn build 时 ，生成文件的目录名称（要和baseUrl的生产环境路径一致）（默认dist）
-  outputDir: 'sharedApp_test',
+  outputDir: 'pointsManagement_test',
   chainWebpack: (config) => {
     config.plugin('html').tap((args) => {
       args[0].title = '商飞行积分管理系统'
@@ -42,7 +42,7 @@ module.exports = {
         changeOrigin: true, //是否跨域
         pathRewrite: {
           ['^' + '/test_api']: ''
-          // '/sharedApp_prd': '/',
+          // '/pointsManagement_prd': '/',
           // pathRewrite: { ['^' + process.env.VUE_APP_BASE_API]: '' }, // 重定向路径
         }
       }

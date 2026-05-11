@@ -1,3 +1,4 @@
+<!-- 积分账单 -->
 <template>
   <div class="points-bill">
     <van-nav-bar
@@ -114,7 +115,7 @@ export default {
 }
 </script>
 
-<style scoped>
+<style scoped lang="less">
 .points-bill {
   min-height: 100vh;
   background-color: #fff;

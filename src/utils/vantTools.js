@@ -44,6 +44,8 @@ import {
   Tabbar,
   TabbarItem,
   Switch,
+  Grid,
+  GridItem
 } from 'vant'
 
 Vue.use(Tabbar)
@@ -90,3 +92,5 @@ Vue.use(Overlay)
 Vue.use(Divider)
 Vue.use(Progress)
 Vue.use(Switch)
+Vue.use(Grid)
+Vue.use(GridItem)

@@ -40,10 +40,32 @@ export default new Router({
     },
     {
       path: '/pointsBill',
-      name: '关于我们',
-      component: () => import('../views/sharedPlatform/pointsBill.vue'),
+      name: '积分收支记录',
+      component: () => import('../views/pointsManagement/pointsBill.vue'),
       meta: {
         title: '积分收支记录',
+        showRight: true,
+        showTab: true
+      }
+    },
+    {
+      path: '/feedbackHome',
+      name: '意见反馈',
+      component: () =>
+        import('../views/pointsManagement/feedback/feedbackHome.vue'),
+      meta: {
+        title: '意见反馈',
+        showRight: true,
+        showTab: true
+      }
+    },
+    {
+      path: '/feedback-detail',
+      name: '我的反馈',
+      component: () =>
+        import('../views/pointsManagement/feedback/feedbackDetail.vue'),
+      meta: {
+        title: '我的反馈',
         showRight: true,
         showTab: true
       }

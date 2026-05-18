@@ -32,14 +32,14 @@ import { mapState } from 'vuex'
 export default {
   name: 'App',
   components: {
-    shNavComponents,
+    shNavComponents
   },
   data() {
     return {
       isShowTabs: true,
       active: 'home',
       // total: 0,
-      showContent: false,
+      showContent: false
     }
   },
   watch: {
@@ -49,10 +49,10 @@ export default {
       } else {
         this.isShowTabs = false
       }
-    },
+    }
   },
   computed: {
-    ...mapState(['todoTotal']),
+    ...mapState(['todoTotal'])
   },
   created() {
     if (process.env.NODE_ENV == 'development') {
@@ -85,7 +85,7 @@ export default {
             '3760384-08uqCxbEajaH6PKVPJFVeDCgnEgHLp': '',
             '3760384-K2uLKiR3xEmEfkAz0A3tp5EcAGwAIwX': '',
             '3760384-jzuMKCPbW6X6FgaqvaOILmbIlEknTp8': '',
-            '3760384-rYuM3CmE6O0Otlr5Rr2Ul6oFey5KF89': '',
+            '3760384-rYuM3CmE6O0Otlr5Rr2Ul6oFey5KF89': ''
           },
           tags: null,
           education: null,
@@ -93,7 +93,7 @@ export default {
           status: 1,
           address: '',
           externalId: '',
-          employid: '500729',
+          employid: '500729'
         })
       )
       sessionStorage.setItem(
@@ -104,38 +104,40 @@ export default {
               {
                 departmentId: '3760384-vAuVYSDXgD23IDyVzyKTkL6XwriP3G',
                 name: '数字管理与办公运营室',
-                externalId: '',
+                externalId: ''
               },
               {
                 departmentId: '3760384-37u0XHxbpx50fPjbYjysj8V7EDF8vB',
                 name: '用户支持BU',
-                externalId: '',
+                externalId: ''
               },
               {
                 departmentId: '3760384-OWuKlIqpvqaruVz75z0u0kP9kLCxRW',
                 name: '信息化中心（流程与IT平台）',
-                externalId: '',
+                externalId: ''
               },
               {
                 departmentId: '3760384-37u06uxbpx50fPjbYjyslnjkAmt8vB',
                 name: '上航公司（基础能力中心）',
-                externalId: '',
+                externalId: ''
               },
               {
                 departmentId: '3760384-7WuWjc8ry2mfajYXjltpOyoGz',
                 name: '中国商用飞机有限责任公司',
-                externalId: '',
-              },
-            ],
-          },
+                externalId: ''
+              }
+            ]
+          }
         ])
       )
+
       const userName = '500729'
       if (!sessionStorage.getItem('token')) {
         network
           .post('/app/login', {
             userName,
             password: AESUtil.aesEncrypt(userName),
+            identification: 0 //todo 用于测试
           })
           .then((appRes) => {
             let loginUser = appRes
@@ -159,7 +161,7 @@ export default {
         network
           .post('/app/login', {
             userName,
-            password: AESUtil.aesEncrypt(userName),
+            password: AESUtil.aesEncrypt(userName)
           })
           .then((appRes) => {
             let loginUser = appRes
@@ -172,11 +174,11 @@ export default {
                 _t: +new Date(),
                 type,
                 id: bizId,
-                delForm: 'todo',
+                delForm: 'todo'
               }
               this.$router.replace({
                 path: '/weekPaperDetail',
-                query: params,
+                query: params
               })
             }
           })
@@ -189,7 +191,7 @@ export default {
         network
           .post('/app/login', {
             userName,
-            password: AESUtil.aesEncrypt(userName),
+            password: AESUtil.aesEncrypt(userName)
           })
           .then((appRes) => {
             let loginUser = appRes
@@ -202,11 +204,11 @@ export default {
                 _t: +new Date(),
                 type,
                 id: childId,
-                delForm: 'todo',
+                delForm: 'todo'
               }
               this.$router.replace({
                 path: '/weekPaperWatchDetail',
-                query: params,
+                query: params
               })
             }
           })
@@ -231,7 +233,7 @@ export default {
         for (var i = keys.length; i--; )
           document.cookie = keys[i] + '=0;expires=' + new Date(0).toUTCString()
       }
-    },
+    }
   },
   mounted() {
     localStorage.removeItem('pageSize')
@@ -243,7 +245,7 @@ export default {
   deactivated() {
     localStorage.clear()
     sessionStorage.clear()
-  },
+  }
 }
 </script>
 <style lang="less">

@@ -23,7 +23,7 @@
           :src="require('@/assets/images/darkFeibao.png')"
           class="avatar"
         />
-        <span class="username">胡宇涵</span>
+        <span class="username">{{ user.name }}</span>
       </div>
       <!-- 右侧飞机吉祥物占位 -->
       <div class="mascot">
@@ -37,7 +37,7 @@
         <van-icon name="star" color="#FFD700" size="25" />
         <div style="font-size: 16px; padding-left: 10px">我的积分</div>
       </div>
-      <div class="points-value">100</div>
+      <div class="points-value">{{ pointsValue }}</div>
       <div class="bill-link" @click="toBill">
         积分账单 <van-icon name="arrow" />
       </div>
@@ -120,7 +120,14 @@
 </template>
 
 <script>
+import { getPointsSummary } from '../api/points.js'
 export default {
+  data() {
+    return {
+      user: {},
+      pointsValue: ''
+    }
+  },
   methods: {
     goAboutUs() {
       this.$router.push({ path: '/aboutUs' })
@@ -133,7 +140,23 @@ export default {
     },
     toFeedback() {
       this.$router.push('/feedbackHome') // 假设路由路径
+    },
+    getUserInfo() {
+      const userDetail = JSON.parse(sessionStorage.getItem('userDetail'))
+      this.user = {
+        name: userDetail?.nickName || '',
+        dept: userDetail?.dept?.deptName || ''
+      }
+
+      getPointsSummary().then((res) => {
+        if (res.code === 200) {
+          this.pointsValue = res.data.totalPoints
+        }
+      })
     }
+  },
+  mounted() {
+    this.getUserInfo()
   }
 }
 </script>

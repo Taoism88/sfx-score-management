@@ -19,12 +19,15 @@
           <van-icon name="star" color="#FFD700" size="25" />
           <span style="font-size: 16px; padding-left: 10px">我的积分</span>
         </div>
-        <div class="points-value">100</div>
+        <div class="points-value">{{ myPoints || 0 }}</div>
       </div>
     </div>
 
     <!-- 列表区域 -->
     <div class="list-container">
+      <!-- 如果没有数据，展示空状态（可选增强体验） -->
+      <van-empty v-if="billData.length === 0" description="暂无积分收支记录" />
+
       <div v-for="(group, index) in billData" :key="index" class="month-group">
         <!-- 月度统计头部 -->
         <div class="month-header" @click="group.expanded = !group.expanded">
@@ -41,15 +44,18 @@
           <div
             v-for="(item, idx) in group.details"
             :key="idx"
-            class="detail-item"
+            :class="['detail-item', item.itemClass]"
           >
             <div class="item-left">
               <div class="item-title">{{ item.title }}</div>
               <div class="item-date">{{ item.date }}</div>
             </div>
             <div class="item-right">
-              <div class="item-change">+ {{ item.amount }}</div>
-              <div class="item-remain">剩余{{ item.remain }}</div>
+              <!-- 👇 直接使用注入好的 sign 和 color -->
+              <div class="item-change" :style="{ color: item.color }">
+                {{ item.sign }} {{ item.amount }}
+              </div>
+              <div class="item-remain">剩余 {{ item.remain }}</div>
             </div>
           </div>
         </div>
@@ -59,77 +65,101 @@
 </template>
 
 <script>
+import { getLedgersList } from '../../api/points.js'
+
 export default {
   data() {
     return {
-      billData: [
-        {
-          month: '2026年3月',
-          income: 20,
-          outcome: 0,
-          expanded: true,
-          details: [
-            {
-              title: '填写调查问卷',
-              date: '2026-03-02',
-              amount: 10,
-              remain: 100
-            },
-            {
-              title: '反馈有效建议',
-              date: '2026-03-01',
-              amount: 10,
-              remain: 90
-            }
-          ]
-        },
-        {
-          month: '2026年2月',
-          income: 0,
-          outcome: 0,
-          expanded: false,
-          details: []
-        },
-        {
-          month: '2026年1月',
-          income: 0,
-          outcome: 0,
-          expanded: false,
-          details: []
-        },
-        {
-          month: '2025年12月',
-          income: 0,
-          outcome: 0,
-          expanded: false,
-          details: []
-        }
-      ]
+      params: {
+        ledgerType: '',
+        bizType: '',
+        sourceNo: ''
+      },
+      myPoints: 0,
+      billData: [] // 初始设置为空数组，等待接口数据注入
     }
   },
   methods: {
     onBack() {
       this.$router.back()
+    },
+    getList() {
+      getLedgersList(this.params)
+        .then((res) => {
+          if (res.code === 200 && res.data) {
+            this.myPoints = res.data.myPoints
+            const records = res.data.monthRecords || []
+
+            this.billData = records.map((record, index) => {
+              const dateArr = record.yearMonth.split('-')
+              const formattedMonth = `${dateArr[0]}年${parseInt(dateArr[1])}月`
+
+              return {
+                month: formattedMonth,
+                income: record.gainPoints || 0,
+                outcome: record.consumePoints || 0,
+                expanded: index === 0,
+
+                // 映射内层明细
+                details: (record.detailRecords || []).map((detail) => {
+                  // 👇 核心逻辑：根据后端定义判定符号与颜色
+                  let sign = '+'
+                  let color = '#ff976a' // 增加/初始化 动向颜色（橙色）
+
+                  if (['2', '3'].includes(detail.ledgerType)) {
+                    // 2-扣减, 3-过期 确认为减少
+                    sign = '-'
+                    color = '#333' // 减少动向颜色（黑色/灰色）
+                  } else if (detail.ledgerType === '4') {
+                    // 4-调整 动向视后端返回的数字正负而定
+                    sign = detail.changePoints < 0 ? '-' : '+'
+                    color = detail.changePoints < 0 ? '#333' : '#ff976a'
+                  } else {
+                    // 1-发放, 5-初始化 确认为增加
+                    sign = '+'
+                    color = '#ff976a'
+                  }
+
+                  return {
+                    title: detail.bizName,
+                    date: detail.createTime
+                      ? detail.createTime.split(' ')[0]
+                      : '',
+                    // 使用 Math.abs 转换为绝对值，符号由上面的逻辑全权控制，完美避坑
+                    amount: Math.abs(detail.changePoints),
+                    remain: detail.afterPoints,
+                    sign: sign, // 注入符号
+                    color: color // 注入颜色
+                  }
+                })
+              }
+            })
+          }
+        })
+        .catch((err) => {
+          console.error('获取积分流水失败：', err)
+        })
     }
+  },
+  mounted() {
+    this.getList()
   }
 }
 </script>
 
 <style scoped lang="less">
+/* 你原本的样式保持不变即可 */
 .points-bill {
   min-height: 100vh;
   background-color: #fff;
 }
-
 .custom-nav {
   background: #bde9ff !important;
 }
-
 .top-card-wrap {
   background: #bde9ff;
   padding: 10px 16px 20px;
 }
-
 .points-card.mini {
   background: #fff;
   border-radius: 12px;
@@ -139,15 +169,12 @@ export default {
   font-size: 28px;
   margin: 5px 0 0;
 }
-
 .list-container {
   padding: 16px;
 }
-
 .month-group {
   margin-bottom: 12px;
 }
-
 .month-header {
   background-color: #d6f1ff;
   border-radius: 8px;
@@ -156,13 +183,11 @@ export default {
   justify-content: space-between;
   align-items: center;
 }
-
 .month-text {
   font-size: 18px;
   font-weight: bold;
   color: #333;
 }
-
 .month-stats {
   font-size: 13px;
   color: #666;
@@ -178,18 +203,15 @@ export default {
 .month-stats .num.highlight {
   font-weight: bold;
 }
-
 .detail-list {
   padding: 4px 8px;
 }
-
 .detail-item {
   display: flex;
   justify-content: space-between;
   padding: 14px 0;
   border-bottom: 1px solid #f2f3f5;
 }
-
 .item-title {
   font-size: 15px;
   color: #333;
@@ -199,7 +221,6 @@ export default {
   font-size: 12px;
   color: #999;
 }
-
 .item-right {
   text-align: right;
 }

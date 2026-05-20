@@ -77,7 +77,12 @@
                 <div class="task-desc">填写调查问卷得积分</div>
               </div>
             </div>
-            <van-button size="mini" round type="info" class="task-btn"
+            <van-button
+              size="mini"
+              round
+              type="info"
+              class="task-btn"
+              @click="showComingSoon = true"
               >去完成</van-button
             >
           </div>
@@ -93,7 +98,12 @@
                 <div class="task-desc">连续签到奖励翻倍</div>
               </div>
             </div>
-            <van-button size="mini" round type="info" class="task-btn"
+            <van-button
+              size="mini"
+              round
+              type="info"
+              class="task-btn"
+              @click="showComingSoon = true"
               >去完成</van-button
             >
           </div>
@@ -116,19 +126,43 @@
       />
       关于我们
     </div>
+    <van-dialog
+      v-model="showComingSoon"
+      title="提示"
+      message="功能暂未开放，敬请期待"
+      confirmButtonText="我知道了"
+      @open="autoCloseDialog"
+    />
   </div>
 </template>
 
 <script>
+import { Dialog, Button } from 'vant'
 import { getPointsSummary } from '../api/points.js'
 export default {
+  components: {
+    Dialog,
+    Button
+  },
   data() {
     return {
       user: {},
-      pointsValue: ''
+      pointsValue: '',
+      showComingSoon: false, // 弹窗控制变量
+      timer: null // 定时器引用
     }
   },
   methods: {
+    // 弹窗自动关闭逻辑
+    autoCloseDialog() {
+      // 每次打开先清除之前的定时器，防止冲突
+      if (this.timer) clearTimeout(this.timer)
+
+      // 5秒后自动将 v-model 置为 false
+      this.timer = setTimeout(() => {
+        this.showComingSoon = false
+      }, 5000)
+    },
     goAboutUs() {
       this.$router.push({ path: '/aboutUs' })
     },

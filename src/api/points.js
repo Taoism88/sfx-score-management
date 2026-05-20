@@ -8,3 +8,11 @@ export function getPointsSummary(params) {
 export function getLedgersList(params) {
   return network.get(`/points/app/ledgers/list`, params)
 }
+// 查询我的反馈记录
+export function getFeedbacksList(params) {
+  return network.get(`/points/app/feedbacks/list`, params)
+}
+// 提交建议反馈
+export function submitFeedback(params) {
+  return network.post(`/points/app/feedbacks/submit`, params)
+}

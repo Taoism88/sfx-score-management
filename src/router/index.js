@@ -20,10 +20,10 @@ export default new Router({
     },
     {
       path: '/home',
-      name: '共享服务大厅',
+      name: '积分管理系统',
       component: Home,
       meta: {
-        title: '共享服务大厅',
+        title: '积分管理系统',
         showRight: true,
         showTab: true
       }

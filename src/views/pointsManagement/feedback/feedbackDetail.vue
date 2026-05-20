@@ -4,8 +4,7 @@
       title="我的反馈"
       left-arrow
       @click-left="onBack"
-      fixed
-      placeholder
+      class="custom-nav"
     />
 
     <div class="list-wrap">
@@ -24,17 +23,22 @@
                 <span
                   class="status-text"
                   :style="{
-                    color: item.statusColor === 'green' ? '#07c160' : '#faab0c'
+                    color:
+                      item.statusColor === 'green'
+                        ? '#07c160'
+                        : item.statusColor === 'orange'
+                        ? '#faab0c'
+                        : '#969799'
                   }"
                 >
-                  {{ item.status }}
+                  {{ item.statusText }}
                 </span>
               </div>
             </div>
 
             <div class="card-body">
               <p class="content-text">{{ item.content }}</p>
-              <div class="image-grid" v-if="item.images.length">
+              <div class="image-grid" v-if="item.images && item.images.length">
                 <van-image
                   v-for="(img, idx) in item.images"
                   :key="idx"
@@ -63,6 +67,7 @@
 </template>
 
 <script>
+import { getFeedbacksList } from '../../../api/points.js'
 import { ImagePreview } from 'vant'
 
 export default {
@@ -71,61 +76,93 @@ export default {
       list: [],
       loading: false,
       finished: false,
-      refreshing: false
+      refreshing: false,
+      params: { auditStatus: '', title: '', pageNum: 1, pageSize: 10 }
     }
   },
   methods: {
+    // 审核状态映射
+    getStatusInfo(status) {
+      const map = {
+        0: { text: '待审核', color: 'orange' },
+        1: { text: '通过', color: 'green' },
+        2: { text: '驳回', color: 'red' },
+        3: { text: '撤销', color: 'gray' }
+      }
+      return map[status] || { text: '未知', color: 'gray' }
+    },
+
     onBack() {
       this.$router.back()
     },
+
     onLoad() {
-      // 模拟异步加载数据
-      setTimeout(() => {
-        if (this.refreshing) {
-          this.list = []
+      if (this.refreshing) {
+        this.params.pageNum = 1
+      }
+
+      getFeedbacksList(this.params)
+        .then((res) => {
+          this.loading = false
           this.refreshing = false
-        }
 
-        const mockData = [
-          {
-            id: 1,
-            type: '功能建议',
-            status: '已采纳',
-            statusColor: 'green',
-            content: '建议在积分商城增加更多实物礼品兑换，现在的虚拟券有点多。',
-            images: ['https://img01.yzcdn.cn/vant/apple-1.jpg'],
-            time: '2026-03-02 14:20',
-            reply:
-              '感谢您的建议！我们已对接供应链，预计下个月会有一批实物礼品上架。',
-            replyTime: '2026-03-03 10:00'
-          },
-          {
-            id: 2,
-            type: '界面展示',
-            status: '处理中',
-            statusColor: 'orange',
-            content: '积分明细页面的字体太小了，看不清，建议调大一点。',
-            images: [],
-            time: '2026-03-01 09:15',
-            reply: null
+          if (res.code === 200) {
+            const rows = res.rows || []
+
+            if (this.params.pageNum === 1) {
+              this.list = []
+            }
+
+            const feedbackData = rows.map((record) => {
+              const statusInfo = this.getStatusInfo(record.auditStatus)
+              return {
+                id: record.feedbackId,
+                type: record.title,
+                statusText: statusInfo.text,
+                statusColor: statusInfo.color,
+                content: record.content,
+                // images: record.attachmentUrls.map(this.formatImageUrl),
+                images: record.attachmentUrls,
+                time: record.createTime,
+                reply: record.auditOpinion,
+                replyTime: record.auditTime
+              }
+            })
+            console.log('feedbackData', feedbackData)
+            this.list.push(...feedbackData)
+
+            // 分页控制
+            if (rows.length < this.params.pageSize) {
+              this.finished = true
+            } else {
+              this.params.pageNum++
+            }
+          } else {
+            this.finished = true
           }
-        ]
-
-        this.list.push(...mockData)
-        this.loading = false
-        this.finished = true
-      }, 1000)
+        })
+        .catch(() => {
+          this.loading = false
+          this.finished = true
+        })
+    },
+    // 拼接图片路径
+    formatImageUrl(path) {
+      if (!path) return ''
+      // if (path.startsWith('http')) return path
+      const baseUrl = process.env.VUE_APP_FILE_API.replace(/\/$/, '') // 去掉末尾 /
+      const cleanPath = path.replace(/^\/?/, '') // 去掉开头 /
+      return `${baseUrl}/${cleanPath}`
     },
     onRefresh() {
       this.finished = false
       this.loading = true
+      this.params.pageNum = 1
       this.onLoad()
     },
+
     previewImg(images, startPosition) {
-      ImagePreview({
-        images,
-        startPosition
-      })
+      ImagePreview({ images, startPosition })
     }
   }
 }
@@ -136,10 +173,12 @@ export default {
   min-height: 100vh;
   background-color: #f7f8fa;
 }
+.custom-nav {
+  background: #bde9ff !important;
+}
 .list-wrap {
   padding: 12px;
 }
-
 .feedback-card {
   background: #fff;
   border-radius: 12px;
@@ -147,7 +186,6 @@ export default {
   margin-bottom: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
-
 .card-header {
   display: flex;
   justify-content: space-between;
@@ -175,11 +213,16 @@ export default {
 .dot.orange {
   background-color: #faab0c;
 }
+.dot.red {
+  background-color: #ee0a24;
+}
+.dot.gray {
+  background-color: #969799;
+}
 .status-text {
   font-size: 13px;
   font-weight: 500;
 }
-
 .content-text {
   font-size: 14px;
   color: #666;
@@ -196,22 +239,12 @@ export default {
   font-size: 12px;
   color: #999;
 }
-
 .reply-section {
   background: #f9fafb;
   border-radius: 8px;
   padding: 12px;
   margin-top: 16px;
   position: relative;
-}
-.reply-section::before {
-  content: '';
-  position: absolute;
-  top: -10px;
-  left: 20px;
-  border-left: 8px solid transparent;
-  border-right: 8px solid transparent;
-  border-bottom: 10px solid #f9fafb;
 }
 .reply-title {
   font-size: 13px;

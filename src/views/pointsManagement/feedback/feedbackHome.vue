@@ -7,7 +7,14 @@
       class="custom-nav"
     >
       <template #right>
-        <span class="nav-link" @click="toMyFeedback">我的反馈</span>
+        <van-button
+          round
+          block
+          type="info"
+          style="height: 30px"
+          @click="toMyFeedback"
+          >我的反馈</van-button
+        >
       </template>
     </van-nav-bar>
     <van-sticky>
@@ -48,7 +55,7 @@
         <div class="input-card">
           <van-field
             required=""
-            v-model="message"
+            v-model="params.content"
             rows="4"
             autosize
             type="textarea"
@@ -58,11 +65,10 @@
             class="custom-field"
           />
           <div class="uploader-wrap">
-            <van-uploader
-              v-model="fileList"
-              multiple
-              :max-count="3"
-              upload-text="上传图片"
+            <FileUpload
+              :fileTypes="['.pdf', '.jpg', '.jpeg', '.png']"
+              :fileList.sync="fileList"
+              :max-upload-count="9"
             />
           </div>
         </div>
@@ -98,21 +104,36 @@
 </template>
 
 <script>
+import { Notify, Button } from 'vant'
+import { submitFeedback } from '../../../api/points.js'
+import { fileUpload } from '../../../api/shared.js'
+import FileUpload from '@/components/commom/fileUpload'
+
 export default {
+  components: {
+    FileUpload,
+    Notify,
+    Button
+  },
   data() {
     return {
-      activeScene: 1,
-      message: '',
+      activeScene: 0,
+
       fileList: [],
       showSuccess: false,
       scenes: [
-        { id: 1, text: '账号与登录', icon: 'manager-o' },
-        { id: 2, text: '“消息”页', icon: 'chat-o' },
-        { id: 3, text: '“通讯录”页', icon: 'notes-o' },
-        { id: 4, text: '工作台', icon: 'info-o' },
-        { id: 5, text: '“我的”页', icon: 'user-o' },
-        { id: 6, text: '其他问题', icon: 'ellipsis' }
-      ]
+        { id: 0, text: '账号与登录', icon: 'manager-o' },
+        { id: 1, text: '“消息”页', icon: 'chat-o' },
+        { id: 2, text: '“通讯录”页', icon: 'notes-o' },
+        { id: 3, text: '工作台', icon: 'info-o' },
+        { id: 4, text: '“我的”页', icon: 'user-o' },
+        { id: 5, text: '其他问题', icon: 'ellipsis' }
+      ],
+      params: {
+        title: '',
+        content: '',
+        attachments: ''
+      }
     }
   },
   methods: {
@@ -124,16 +145,42 @@ export default {
       this.$router.push('/feedback-detail')
     },
     onSubmit() {
-      if (!this.message.trim()) {
+      if (!this.params.content.trim()) {
         this.$toast('请输入反馈内容')
         return
       }
-      // 模拟提交接口
-      this.$toast.loading({ message: '提交中...', forbidClick: true })
-      setTimeout(() => {
-        this.$toast.clear()
-        this.showSuccess = true
-      }, 1000)
+
+      this.params.attachments = this.fileList.map((file) => file).join(',')
+      this.params.title = this.scenes[this.activeScene].text
+      this.$toast.loading({
+        message: '提交中...',
+        forbidClick: true,
+        duration: 0
+      })
+      // 提交接口
+
+      submitFeedback(this.params)
+        .then((res) => {
+          this.$toast.clear()
+
+          if (res.code === 200) {
+            this.showSuccess = true
+          } else {
+            Notify({
+              type: 'danger',
+              message: res.msg || '提交失败，请稍后重试'
+            })
+          }
+        })
+        .catch((err) => {
+          // 网络或其他系统错误
+          this.$toast.clear()
+          Notify({
+            type: 'danger',
+            message: '服务异常，请检查网络或联系管理员'
+          })
+          console.error('Submit Error:', err)
+        })
     }
   }
 }

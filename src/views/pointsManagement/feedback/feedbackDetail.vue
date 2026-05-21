@@ -84,10 +84,9 @@ export default {
     // 审核状态映射
     getStatusInfo(status) {
       const map = {
-        0: { text: '待审核', color: 'orange' },
-        1: { text: '通过', color: 'green' },
-        2: { text: '驳回', color: 'red' },
-        3: { text: '撤销', color: 'gray' }
+        0: { text: '待采纳', color: 'orange' },
+        1: { text: '已采纳', color: 'green' },
+        2: { text: '已受理', color: 'lightblue' }
       }
       return map[status] || { text: '未知', color: 'gray' }
     },

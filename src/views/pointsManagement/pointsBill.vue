@@ -8,7 +8,7 @@
       class="custom-nav"
     >
       <template #right>
-        <span class="nav-rule">规则</span>
+        <span class="nav-rule" @click="showRules = true">规则</span>
       </template>
     </van-nav-bar>
 
@@ -61,15 +61,35 @@
         </div>
       </div>
     </div>
+
+    <van-popup
+      v-model="showRules"
+      closeable
+      position="bottom"
+      round
+      :style="{ height: '70%' }"
+    >
+      <div class="rules-container">
+        <div class="rules-content" v-html="rulesHtml"></div>
+      </div>
+      <div class="footer-btn">
+        <van-button block round type="info" @click="showRules = false"
+          >我知道了</van-button
+        >
+      </div>
+    </van-popup>
   </div>
 </template>
 
 <script>
 import { getLedgersList } from '../../api/points.js'
-
+import { MOCK_RULES_HTML } from '@/assets/ruleshtml.js'
 export default {
   data() {
     return {
+      showRules: false,
+      rulesHtml: MOCK_RULES_HTML,
+      // rulesHtml: '', // 接口获取到的内容
       params: {
         ledgerType: '',
         bizType: '',
@@ -80,6 +100,13 @@ export default {
     }
   },
   methods: {
+    // 获取规则接口
+    fetchRules() {
+      getRulesApi().then((res) => {
+        // res.data 假设就是上面的 HTML 字符串
+        this.rulesHtml = res.data
+      })
+    },
     onBack() {
       this.$router.back()
     },
@@ -233,5 +260,52 @@ export default {
   font-size: 12px;
   color: #999;
   margin-top: 2px;
+}
+
+.rules-content {
+  h3 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  pre {
+    white-space: pre-wrap; // 自动换行
+    word-wrap: break-word;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #666;
+    font-family: sans-serif;
+  }
+}
+.rules-container {
+  padding: 16px;
+  color: #333;
+  line-height: 1.6;
+  h3 {
+    font-size: 18px;
+    color: #1989fa;
+    margin: 20px 0 10px;
+    border-left: 4px solid #1989fa;
+    padding-left: 10px;
+  }
+  h4 {
+    font-size: 15px;
+    margin: 15px 0 8px;
+    color: #444;
+  }
+  p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+  }
+  strong {
+    color: #333;
+  }
+}
+.footer-btn {
+  flex-shrink: 0;
+  padding: 16px;
+  padding-bottom: calc(16px + constant(safe-area-inset-bottom));
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  background: #fff;
 }
 </style>

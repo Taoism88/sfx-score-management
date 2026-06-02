@@ -16,3 +16,7 @@ export function getFeedbacksList(params) {
 export function submitFeedback(params) {
   return network.post(`/points/app/feedbacks/submit`, params)
 }
+// 获取规则html
+export function getRulesHtml(params) {
+  return network.get(`/points/app/rule-doc`, params)
+}

@@ -22,17 +22,17 @@ export default new Vuex.Store({
         toPath: '/home',
         rootIcon: 'icon-zhuye',
         rootIconActived: 'icon-zhuye',
-        rootActived: true,
+        rootActived: true
       },
       {
         rootName: '我的',
         toPath: '/myIndex',
         rootIcon: 'icon-wode1',
         rootIconActived: 'icon-wode1',
-        rootActived: false,
-      },
+        rootActived: false
+      }
     ],
-    todoTotal: 0,
+    todoTotal: 0
   },
   getters: {
     userRole(state) {
@@ -49,7 +49,7 @@ export default new Vuex.Store({
     },
     lxInfo() {
       return JSON.parse(getStoreData('lxInfo'))
-    },
+    }
   },
   mutations: {
     // 保存lx用户信息
@@ -67,7 +67,7 @@ export default new Vuex.Store({
     // 保存系统用户信息
     saveUserDetail(state, payload) {
       state.userInfo = payload.userDetail
-      //拿不到很奇怪
+
       state.basicInfo = payload.userDetail
       storeData('currUser', payload.userDetail.userName)
       storeData('userDetail', JSON.stringify(payload.userDetail))
@@ -89,7 +89,7 @@ export default new Vuex.Store({
     },
     setTodoTotal(state, res) {
       state.todoTotal = res
-    },
+    }
   },
   actions: {
     getTodoTotal(context, creatorCode) {
@@ -98,6 +98,6 @@ export default new Vuex.Store({
         .then((res) => {
           context.commit('setTodoTotal', res)
         })
-    },
-  },
+    }
+  }
 })

@@ -8,7 +8,7 @@
       class="custom-nav"
     >
       <template #right>
-        <span class="nav-rule" @click="showRules = true">规则</span>
+        <span class="nav-rule" @click="handleShowRules"> 规则 </span>
       </template>
     </van-nav-bar>
 
@@ -67,10 +67,10 @@
       closeable
       position="bottom"
       round
-      :style="{ height: '70%' }"
+      :style="{ height: '80%' }"
     >
       <div class="rules-container">
-        <div class="rules-content" v-html="rulesHtml"></div>
+        <div class="rules-content rich-html" v-html="rulesHtml" />
       </div>
       <div class="footer-btn">
         <van-button block round type="info" @click="showRules = false"
@@ -82,14 +82,12 @@
 </template>
 
 <script>
-import { getLedgersList } from '../../api/points.js'
-import { MOCK_RULES_HTML } from '@/assets/ruleshtml.js'
+import { getLedgersList, getRulesHtml } from '../../api/points.js'
 export default {
   data() {
     return {
       showRules: false,
-      rulesHtml: MOCK_RULES_HTML,
-      // rulesHtml: '', // 接口获取到的内容
+      rulesHtml: '', // 接口获取到的内容
       params: {
         ledgerType: '',
         bizType: '',
@@ -101,11 +99,26 @@ export default {
   },
   methods: {
     // 获取规则接口
-    fetchRules() {
-      getRulesApi().then((res) => {
-        // res.data 假设就是上面的 HTML 字符串
-        this.rulesHtml = res.data
-      })
+    async handleShowRules() {
+      try {
+        this.$toast.loading({
+          message: '加载中...',
+          forbidClick: true,
+          duration: 0
+        })
+
+        const res = await getRulesHtml()
+
+        if (res.code === 200) {
+          this.rulesHtml = res.data.contentHtml || ''
+        }
+
+        this.showRules = true
+      } catch (error) {
+        this.$toast.fail('获取规则失败')
+      } finally {
+        this.$toast.clear()
+      }
     },
     onBack() {
       this.$router.back()
@@ -263,6 +276,39 @@ export default {
 }
 
 .rules-content {
+  padding: 20px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #333;
+  word-break: break-word;
+  .rich-html /deep/ img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    margin: 10px auto;
+  }
+
+  .rich-html /deep/ table {
+    width: 100% !important;
+    display: block;
+    overflow-x: auto;
+  }
+
+  .rich-html /deep/ p {
+    margin-bottom: 10px;
+  }
+
+  .rich-html /deep/ ul,
+  .rich-html /deep/ ol {
+    padding-left: 20px;
+  }
+
+  .rich-html /deep/ h1,
+  .rich-html /deep/ h2,
+  .rich-html /deep/ h3,
+  .rich-html /deep/ h4 {
+    margin: 12px 0;
+  }
   h3 {
     text-align: center;
     margin-bottom: 20px;

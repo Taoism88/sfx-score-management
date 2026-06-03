@@ -2,12 +2,7 @@
 <template>
   <div class="points-home">
     <!-- 顶部导航栏 -->
-    <van-nav-bar
-      title="我的积分"
-      left-arrow
-      @click-left="onBack"
-      class="custom-nav"
-    >
+    <van-nav-bar title=" " left-arrow @click-left="onBack" class="custom-nav">
       <template #right>
         <span class="nav-rule" @click="handleShowRules"> 规则 </span>
       </template>

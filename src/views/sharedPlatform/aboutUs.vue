@@ -1,7 +1,7 @@
 <template>
   <div class="about-page">
     <div class="logo-section">
-      <img class="logo" src="../../assets/ij.png" alt="logo" />
+      <img class="logo" src="@/assets/images/darkFeibao.png" alt="logo" />
       <div class="app-name">商飞行积分管理系统</div>
     </div>
     <van-field label="当前版本" value="1.0（已是最新版本）" readonly />

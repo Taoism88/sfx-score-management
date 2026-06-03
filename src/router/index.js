@@ -10,20 +10,20 @@ export default new Router({
   routes: [
     {
       path: '/',
-      name: '积分管理系统',
+      name: '我的积分',
       component: Home,
       meta: {
-        title: '积分管理系统',
+        title: '我的积分',
         showRight: true,
         showTab: true
       }
     },
     {
       path: '/home',
-      name: '积分管理系统',
+      name: '我的积分',
       component: Home,
       meta: {
-        title: '积分管理系统',
+        title: '我的积分',
         showRight: true,
         showTab: true
       }

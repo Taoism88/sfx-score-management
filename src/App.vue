@@ -3,7 +3,8 @@
     <!-- <shNavComponents /> -->
     <div id="__navComponents" class="__navComponents">
       <div class="__content">
-        <RouterView />
+        <!-- <RouterView /> -->
+        <RouterView v-if="appReady" />
       </div>
       <!-- <van-tabbar v-model="active" v-show="isShowTabs">
         <van-tabbar-item name="home" icon="wap-home-o" replace to="/home"
@@ -39,7 +40,8 @@ export default {
       isShowTabs: true,
       active: 'home',
       // total: 0,
-      showContent: false
+      showContent: false,
+      appReady: false
     }
   },
   watch: {
@@ -148,6 +150,11 @@ export default {
               this.$router.replace({ path: '/home' })
             }
           })
+          .finally(() => {
+            this.appReady = true
+          })
+      } else {
+        this.appReady = true
       }
     } else {
       let userName = this.$route.query.userName
@@ -218,10 +225,14 @@ export default {
       } else {
         this.clearAllCookie()
         //获取蓝信用户
-        bluePrintLogin().then((res) => {
-          this.$store.dispatch('getTodoTotal', res.userDetail.userName)
-          this.$router.replace({ path: '/home' })
-        })
+        bluePrintLogin()
+          .then((res) => {
+            this.$store.dispatch('getTodoTotal', res.userDetail.userName)
+            this.$router.replace({ path: '/home' })
+          })
+          .finally(() => {
+            this.appReady = true
+          })
       }
     }
   },

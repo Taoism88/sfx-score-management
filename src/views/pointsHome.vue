@@ -209,21 +209,30 @@ export default {
     toFeedback() {
       this.$router.push('/feedbackHome') // 假设路由路径
     },
-    getUserInfo() {
-      const userDetail = JSON.parse(sessionStorage.getItem('userDetail'))
+    async getUserInfo() {
+      const userDetailStr = sessionStorage.getItem('userDetail')
+
+      if (!userDetailStr) {
+        return
+      }
+
+      const userDetail = JSON.parse(userDetailStr)
+
       this.user = {
-        name: userDetail?.nickName || '',
+        name: userDetail?.nickName || userDetail?.userName || '',
         dept: userDetail?.dept?.deptName || ''
       }
 
-      getPointsSummary().then((res) => {
-        if (res.code === 200) {
-          this.pointsValue = res.data.totalPoints
-        }
-      })
+      const res = await getPointsSummary()
+      if (res.code === 200) {
+        this.pointsValue = res.data.totalPoints
+      }
     }
   },
   created() {
+    this.getUserInfo()
+  },
+  activated() {
     this.getUserInfo()
   }
 }

@@ -11,13 +11,13 @@
     <!-- 顶部用户信息区域 -->
     <div class="header-section">
       <div class="user-info">
-        <van-image
+        <!-- <van-image
           round
           width="50px"
           height="50px"
           :src="require('@/assets/images/darkFeibao.png')"
           class="avatar"
-        />
+        /> -->
         <span class="username">{{ user.name }}</span>
       </div>
       <!-- 右侧飞机吉祥物占位 -->

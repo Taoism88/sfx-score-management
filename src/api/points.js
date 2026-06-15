@@ -20,3 +20,11 @@ export function submitFeedback(params) {
 export function getRulesHtml(params) {
   return network.get(`/points/app/rule-doc`, params)
 }
+// 查询当前登录用户今日签到状态接口
+export function getSignInStatus(params) {
+  return network.get(`/points/app/signIn/status`, params)
+}
+// 当前登录用户每日签到
+export function signIn(params) {
+  return network.post(`/points/app/signIn`, params)
+}

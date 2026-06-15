@@ -41,7 +41,6 @@
     <!-- 内容区域 -->
     <div class="content-body">
       <!-- 积分获取 -->
-
       <div class="section-title">积分获取</div>
       <div class="task-scroll-wrapper">
         <div class="task-list">
@@ -60,39 +59,47 @@
               >去完成</van-button
             >
           </div>
-
           <!-- 第二个卡片 -->
-          <div class="task-card">
-            <div class="task-content">
-              <div class="task-icon pink">
-                <van-icon name="notes-o" color="#EE8A8B" size="24" />
-              </div>
-              <div class="task-info">
-                <div class="task-name">填写问卷得积分</div>
-                <div class="task-desc">填写调查问卷得积分</div>
-              </div>
-            </div>
-            <van-button
-              size="mini"
-              round
-              type="info"
-              class="task-btn"
-              @click="showComingSoon = true"
-              >去完成</van-button
-            >
-          </div>
 
-          <!-- 预留第三个卡片用于测试滑动效果 -->
-          <div class="task-card">
+          <div class="task-card" @click="toSignIn()">
             <div class="task-content">
               <div class="task-icon blue">
                 <van-icon name="passed" color="#4A90E2" size="24" />
               </div>
               <div class="task-info">
                 <div class="task-name">每日签到</div>
-                <div class="task-desc">连续签到奖励翻倍</div>
+
+                <div class="task-desc">
+                  {{ signedToday ? '今日已签到' : '连续签到奖励翻倍' }}
+                </div>
               </div>
             </div>
+            <van-button
+              size="mini"
+              round
+              :type="signedToday ? 'default' : 'info'"
+              class="task-btn"
+            >
+              {{ signedToday ? '已签到' : '去完成' }}
+            </van-button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 热门活动 -->
+      <div class="section-title">热门活动</div>
+      <div class="activity-grid">
+        <div class="activity-card">
+          <div class="task-content">
+            <div class="task-icon pink">
+              <van-icon name="notes-o" color="#EE8A8B" size="24" />
+            </div>
+            <div class="task-info">
+              <div class="task-name">填写问卷得积分</div>
+              <div class="task-desc">填写调查问卷得积分</div>
+            </div>
+          </div>
+          <div>
             <van-button
               size="mini"
               round
@@ -103,11 +110,6 @@
             >
           </div>
         </div>
-      </div>
-
-      <!-- 热门活动 -->
-      <div class="section-title">热门活动</div>
-      <div class="activity-grid">
         <div class="activity-card">敬请期待</div>
       </div>
     </div>
@@ -148,7 +150,12 @@
 
 <script>
 import { Dialog, Button } from 'vant'
-import { getPointsSummary, getRulesHtml } from '../api/points.js'
+import {
+  getPointsSummary,
+  getRulesHtml,
+  getSignInStatus,
+  signIn
+} from '../api/points.js'
 export default {
   components: {
     Dialog,
@@ -161,7 +168,9 @@ export default {
       user: {},
       pointsValue: '',
       showComingSoon: false, // 弹窗控制变量
-      timer: null // 定时器引用
+      timer: null, // 定时器引用
+      signedToday: false,
+      signInfo: null
     }
   },
   methods: {
@@ -209,23 +218,68 @@ export default {
     toFeedback() {
       this.$router.push('/feedbackHome') // 假设路由路径
     },
+    async toSignIn() {
+      try {
+        // 已签到
+        if (this.signedToday) {
+          this.$toast('您今日已签到')
+          return
+        }
+        this.$toast.loading({
+          message: '签到中...',
+          forbidClick: true,
+          duration: 0
+        })
+        const res = await signIn()
+        if (res.code === 200) {
+          const signData = res.data || {}
+          this.signedToday = true
+          this.signInfo = signData
+          // 更新积分
+          this.pointsValue = signData.availablePoints
+          this.$dialog.alert({
+            title: '签到成功',
+            message: `恭喜获得${signData.rewardPoints || 0}积分\n已连续签到${
+              signData.continuousDays || 1
+            }天`
+          })
+        } else {
+          this.$toast.fail(res.msg || '签到失败')
+        }
+      } catch (e) {
+        console.error(e)
+        this.$toast.fail('签到失败')
+      } finally {
+        this.$toast.clear()
+      }
+    },
     async getUserInfo() {
       const userDetailStr = sessionStorage.getItem('userDetail')
-
       if (!userDetailStr) {
         return
       }
-
       const userDetail = JSON.parse(userDetailStr)
-
       this.user = {
         name: userDetail?.nickName || userDetail?.userName || '',
         dept: userDetail?.dept?.deptName || ''
       }
-
-      const res = await getPointsSummary()
-      if (res.code === 200) {
-        this.pointsValue = res.data.totalPoints
+      try {
+        // 查询积分
+        const pointRes = await getPointsSummary()
+        console.log('pointRes', pointRes)
+        if (pointRes.code === 200) {
+          this.pointsValue = pointRes.data.totalPoints
+        }
+        // 查询签到状态
+        const signRes = await getSignInStatus()
+        console.log('signRes', signRes)
+        if (signRes.code === 200) {
+          const signData = signRes.data || {}
+          this.signInfo = signData
+          this.signedToday = Boolean(signData.signedToday)
+        }
+      } catch (e) {
+        console.error(e)
       }
     }
   },
@@ -421,6 +475,7 @@ export default {
     }
     .activity-card {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       font-weight: bold;

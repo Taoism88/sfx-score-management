@@ -29,8 +29,8 @@ const bluePrintLogin = () =>
         Math.random() * 1000
       )}&redirect_uri=${redirect_uri}`
     } else if (!sessionStorage.getItem('shybLogin')) {
-      sessionStorage.clear()
-      localStorage.clear()
+      //sessionStorage.clear()
+      //localStorage.clear()
       // apptoken
       network
         .get(
@@ -88,7 +88,14 @@ const bluePrintLogin = () =>
                                 store.commit('saveUserDetail', appRes)
                                 sessionStorage.setItem('token', appRes.token)
                                 sessionStorage.setItem('shybLogin', true)
-                                resolve(appRes)
+
+                                let toPath = sessionStorage.getItem('toPath');
+                                 if (toPath) {
+                                   resolve(toPath);
+                                 } else {
+                                   resolve(appRes);
+                                 }
+
                               } else {
                                 Toast.fail({
                                   duration: 1000,

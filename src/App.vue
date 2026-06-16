@@ -162,6 +162,15 @@ export default {
       let bizId = this.$route.query?.bizId
       let childId = this.$route.query?.childId
       console.log(userName, type, bizId, childId)
+
+      if(type == "pointsBill"){
+
+        sessionStorage.clear();
+        let toPath = '/pointsBill';
+        sessionStorage.setItem('toPath', toPath);
+
+      }
+
       if (userName && type === 'WEEK') {
         localStorage.clear()
         sessionStorage.clear()
@@ -227,6 +236,20 @@ export default {
         //获取蓝信用户
         bluePrintLogin()
           .then((res) => {
+             if (res === '/pointsBill') {
+               this.$router
+                 .replace({
+                   path: res,
+                   query: {
+                     _t: +new Date()
+                   }
+                 })
+                 .catch((err) => {
+                   err;
+                 });
+             }
+
+
             this.$store.dispatch('getTodoTotal', res.userDetail.userName)
             this.$router.replace({ path: '/home' })
           })

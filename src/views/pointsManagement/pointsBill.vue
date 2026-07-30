@@ -48,10 +48,10 @@
           >
             <div class="item-left">
               <div class="item-title">{{ item.title }}</div>
+              <div class="item-remark">{{ item.remark }}</div>
               <div class="item-date">{{ item.date }}</div>
             </div>
             <div class="item-right">
-              <!-- 👇 直接使用注入好的 sign 和 color -->
               <div class="item-change" :style="{ color: item.color }">
                 {{ item.sign }} {{ item.amount }}
               </div>
@@ -142,7 +142,7 @@ export default {
 
                 // 映射内层明细
                 details: (record.detailRecords || []).map((detail) => {
-                  // 👇 核心逻辑：根据后端定义判定符号与颜色
+                  // 核心逻辑：根据后端定义判定符号与颜色
                   let sign = '+'
                   let color = '#ff976a' // 增加/初始化 动向颜色（橙色）
 
@@ -162,10 +162,11 @@ export default {
 
                   return {
                     title: detail.bizName,
+                    remark: detail.remark,
                     date: detail.createTime
                       ? detail.createTime.split(' ')[0]
                       : '',
-                    // 使用 Math.abs 转换为绝对值，符号由上面的逻辑全权控制，完美避坑
+                    // 使用 Math.abs 转换为绝对值，符号由上面的逻辑全权控制
                     amount: Math.abs(detail.changePoints),
                     remain: detail.afterPoints,
                     sign: sign, // 注入符号
@@ -254,6 +255,12 @@ export default {
 }
 .item-title {
   font-size: 15px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 2px;
+}
+.item-remark {
+  font-size: 14px;
   color: #333;
   margin-bottom: 4px;
 }

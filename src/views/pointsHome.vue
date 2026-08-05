@@ -56,7 +56,7 @@
               </div>
             </div>
             <van-button size="mini" round type="info" class="task-btn"
-              >去完成</van-button
+              >去反馈</van-button
             >
           </div>
           <!-- 第二个卡片 -->
@@ -80,7 +80,7 @@
               :type="signedToday ? 'default' : 'info'"
               class="task-btn"
             >
-              {{ signedToday ? '已签到' : '去完成' }}
+              {{ signedToday ? '已签到' : '去签到' }}
             </van-button>
           </div>
         </div>

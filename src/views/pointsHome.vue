@@ -90,7 +90,7 @@
       <div class="section-title">热门活动</div>
       <div class="activity-grid">
         <div class="activity-card">
-          <div class="task-content">
+          <div class="activity-content">
             <div class="task-icon pink">
               <van-icon name="notes-o" color="#EE8A8B" size="24" />
             </div>
@@ -380,44 +380,98 @@ export default {
       margin-bottom: 16px;
     }
 
-    /* 隐藏滚动条但保留滑动功能 */
-    .task-scroll-wrapper::-webkit-scrollbar {
-      display: none;
-    }
+    // /* 隐藏滚动条但保留滑动功能 */
+    // .task-scroll-wrapper::-webkit-scrollbar {
+    //   display: none;
+    // }
 
+    // .task-scroll-wrapper {
+    //   width: 100%;
+    //   overflow-x: auto;
+    //   /* 开启移动端弹性滚动 */
+    //   -webkit-overflow-scrolling: touch;
+    //   margin-bottom: 24px;
+    // }
+
+    // .task-list {
+    //   display: flex;
+    //   /* 关键：右侧留出 padding，确保最后一个卡片滑到底时不会紧贴边缘 */
+    //   padding: 4px 16px 12px 0;
+    //   /* 这里的 flex-nowrap 强制不换行 */
+    //   flex-wrap: nowrap;
+    // }
+
+    // .task-card {
+    //   /* 关键：设置固定宽度或基础宽度，通过宽度控制第二个卡片的露出比例 */
+    //   flex: 0 0 240px;
+    //   background: #fff;
+    //   border: 1px solid #f0f2f5;
+    //   border-radius: 12px;
+    //   padding: 12px;
+    //   margin-right: 12px;
+    //   display: flex;
+    //   justify-content: space-between;
+    //   align-items: center;
+    //   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    // }
+
+    // .task-content {
+    //   display: flex;
+    //   align-items: center;
+    // }
+    /* 积分获取区域改为纵向排列 */
     .task-scroll-wrapper {
       width: 100%;
-      overflow-x: auto;
-      /* 开启移动端弹性滚动 */
-      -webkit-overflow-scrolling: touch;
+      overflow: visible;
       margin-bottom: 24px;
     }
 
     .task-list {
       display: flex;
-      /* 关键：右侧留出 padding，确保最后一个卡片滑到底时不会紧贴边缘 */
-      padding: 4px 16px 12px 0;
-      /* 这里的 flex-nowrap 强制不换行 */
-      flex-wrap: nowrap;
+      flex-direction: column;
+      padding: 4px 0 12px 0;
     }
 
     .task-card {
-      /* 关键：设置固定宽度或基础宽度，通过宽度控制第二个卡片的露出比例 */
-      flex: 0 0 240px;
+      width: 100%;
+      box-sizing: border-box;
+
       background: #fff;
       border: 1px solid #f0f2f5;
       border-radius: 12px;
       padding: 12px;
-      margin-right: 12px;
+
       display: flex;
       justify-content: space-between;
       align-items: center;
+
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+
+      margin-right: 0;
+      margin-bottom: 12px;
     }
 
+    /* 最后一张卡片不要额外间距 */
+    .task-card:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 防止文字区域被按钮挤压 */
     .task-content {
       display: flex;
       align-items: center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-btn {
+      flex-shrink: 0;
+      margin-left: 12px;
     }
 
     .task-icon {
@@ -440,7 +494,10 @@ export default {
     .task-icon.blue {
       background: #ebf3ff;
     }
-
+    .activity-content {
+      display: flex;
+      align-items: center;
+    }
     .task-name {
       font-size: 15px;
       font-weight: bold;

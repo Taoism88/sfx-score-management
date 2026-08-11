@@ -28,3 +28,8 @@ export function getSignInStatus(params) {
 export function signIn(params) {
   return network.post(`/points/app/signIn`, params)
 }
+
+// 查询已上架的问卷列表
+export function getSurveyList(params) {
+  return network.get(`/points/app/link/list`, params)
+}

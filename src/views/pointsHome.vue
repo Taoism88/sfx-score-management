@@ -89,7 +89,8 @@
       <!-- 热门活动 -->
       <div class="section-title">热门活动</div>
       <div class="activity-grid">
-        <div class="activity-card">
+        <div v-if="surveyLoading" class="activity-card">加载中...</div>
+        <div v-else class="activity-card">
           <div class="activity-content">
             <div class="task-icon pink">
               <van-icon name="notes-o" color="#EE8A8B" size="24" />
@@ -105,7 +106,7 @@
               round
               type="info"
               class="task-btn"
-              @click="showComingSoon = true"
+              @click="handleSurveyClick"
               >去完成</van-button
             >
           </div>
@@ -125,7 +126,7 @@
     <van-dialog
       v-model="showComingSoon"
       title="提示"
-      message="功能暂未开放，敬请期待"
+      message="本期问卷已结束，感谢您的参与，更多活动敬请期待。"
       confirmButtonText="我知道了"
       @open="autoCloseDialog"
     />
@@ -154,7 +155,8 @@ import {
   getPointsSummary,
   getRulesHtml,
   getSignInStatus,
-  signIn
+  signIn,
+  getSurveyList
 } from '../api/points.js'
 export default {
   components: {
@@ -170,7 +172,9 @@ export default {
       showComingSoon: false, // 弹窗控制变量
       timer: null, // 定时器引用
       signedToday: false,
-      signInfo: null
+      signInfo: null,
+      currentSurvey: null,
+      surveyLoading: false
     }
   },
   methods: {
@@ -205,6 +209,67 @@ export default {
       this.timer = setTimeout(() => {
         this.showComingSoon = false
       }, 5000)
+    },
+    async getCurrentSurvey() {
+      this.surveyLoading = true
+      try {
+        const res = await getSurveyList({ pageNum: 1, pageSize: 100 })
+        const rows = res && Array.isArray(res.rows) ? res.rows : []
+        this.currentSurvey = res && res.code === 200
+          ? rows.find((survey) => this.isSurveyAvailable(survey)) || null
+          : null
+      } catch (error) {
+        console.error('获取问卷失败', error)
+        this.currentSurvey = null
+      } finally {
+        this.surveyLoading = false
+      }
+    },
+    parseSurveyTime(value) {
+      if (!value) return null
+
+      const text = String(value).trim()
+      const localDateTime = text.match(
+        /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})$/
+      )
+
+      if (localDateTime) {
+        const [, year, month, day, hour, minute, second] = localDateTime
+        const timestamp = new Date(
+          Number(year),
+          Number(month) - 1,
+          Number(day),
+          Number(hour),
+          Number(minute),
+          Number(second)
+        ).getTime()
+        return Number.isNaN(timestamp) ? null : timestamp
+      }
+
+      const timestamp = Date.parse(text)
+      return Number.isNaN(timestamp) ? null : timestamp
+    },
+    isSurveyAvailable(survey) {
+      if (!survey || String(survey.status) !== '1') return false
+
+      const now = Date.now()
+      const shelfTime = this.parseSurveyTime(survey.shelfTime)
+      const offShelfTime = this.parseSurveyTime(survey.offShelfTime)
+
+      if (survey.shelfTime && shelfTime === null) return false
+      if (survey.offShelfTime && offShelfTime === null) return false
+
+      const hasStarted = shelfTime === null || shelfTime <= now
+      const hasNotEnded = offShelfTime === null || now < offShelfTime
+      return hasStarted && hasNotEnded
+    },
+    handleSurveyClick() {
+      const surveyLink = String(this.currentSurvey?.surveyLink || '').trim()
+      if (!/^https?:\/\//i.test(surveyLink)) {
+        this.showComingSoon = true
+        return
+      }
+      window.location.href = surveyLink
     },
     goAboutUs() {
       this.$router.push({ path: '/aboutUs' })
@@ -285,9 +350,11 @@ export default {
   },
   created() {
     this.getUserInfo()
+    this.getCurrentSurvey()
   },
   activated() {
     this.getUserInfo()
+    this.getCurrentSurvey()
   }
 }
 </script>

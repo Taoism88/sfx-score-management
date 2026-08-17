@@ -307,6 +307,12 @@ export default {
         return
       }
 
+      if (/Lanxin/i.test(window.navigator.userAgent)) {
+        this.surveyOpened = false
+        this.$toast.fail('加载中...')
+        return
+      }
+
       const link = document.createElement('a')
       link.href = surveyLink
       link.target = '_blank'

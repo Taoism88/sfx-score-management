@@ -96,18 +96,20 @@
               <van-icon name="notes-o" color="#EE8A8B" size="24" />
             </div>
             <div class="task-info">
-              <div class="task-name">填写问卷得积分</div>
+              <div class="task-name" :title="surveyDisplayTitle">
+                {{ surveyDisplayTitle }}
+              </div>
               <div class="task-desc">填写调查问卷得积分</div>
             </div>
           </div>
           <div>
             <van-button
-              size="mini"
-              round
-              type="info"
-              class="task-btn"
-              @click="handleSurveyClick"
-              >去完成</van-button
+                size="mini"
+                round
+                type="info"
+                class="task-btn"
+                @click="handleSurveyClick"
+            >去完成</van-button
             >
           </div>
         </div>
@@ -116,26 +118,26 @@
     </div>
     <div class="about-link" @click="goAboutUs">
       <van-icon
-        name="info"
-        size="16"
-        color="#1989fa"
-        style="margin-right: 6px"
+          name="info"
+          size="16"
+          color="#1989fa"
+          style="margin-right: 6px"
       />
       关于我们
     </div>
     <van-dialog
-      v-model="showComingSoon"
-      title="提示"
-      message="本期问卷已结束，感谢您的参与，更多活动敬请期待。"
-      confirmButtonText="我知道了"
-      @open="autoCloseDialog"
+        v-model="showComingSoon"
+        title="提示"
+        message="本期问卷已结束，感谢您的参与，更多活动敬请期待。"
+        confirmButtonText="我知道了"
+        @open="autoCloseDialog"
     />
     <van-popup
-      v-model="showRules"
-      closeable
-      position="bottom"
-      round
-      :style="{ height: '80%' }"
+        v-model="showRules"
+        closeable
+        position="bottom"
+        round
+        :style="{ height: '80%' }"
     >
       <div class="rules-container">
         <div class="rules-content rich-html" v-html="rulesHtml" />
@@ -174,7 +176,15 @@ export default {
       signedToday: false,
       signInfo: null,
       currentSurvey: null,
-      surveyLoading: false
+      surveyLoading: false,
+      surveyOpened: false,
+      surveyOpenedAt: 0,
+    }
+  },
+  computed: {
+    surveyDisplayTitle() {
+      return String(this.currentSurvey?.surveyTitle || '').trim()
+          || '填写问卷得积分'
     }
   },
   methods: {
@@ -269,7 +279,47 @@ export default {
         this.showComingSoon = true
         return
       }
-      window.location.href = surveyLink
+
+      this.surveyOpened = true
+      this.surveyOpenedAt =Date.now()
+      const lanxin = window.lx
+      if (lanxin?.ui && typeof lanxin.ui.openView === 'function') {
+        try {
+          const openResult = lanxin.ui.openView({
+            mode: 'webview',
+            navigationBarBackgroundColor: '#1989fa',
+            navigationBarFrontStyle: 'white',
+            url: encodeURI(surveyLink),
+            useSplitScreen: false
+          })
+          if (openResult && typeof openResult.catch === 'function') {
+            openResult.catch((error) =>{
+              console.error('打开问卷失败', error)
+              this.surveyOpened = false
+              this.$toast.fail('打开问卷失败，请稍后重试')
+            })
+          }
+        } catch (error) {
+          console.error('打开问卷失败', error)
+          this.surveyOpened = false
+          this.$toast.fail('打开问卷失败，请稍后重试')
+        }
+        return
+      }
+
+      const link = document.createElement('a')
+      link.href = surveyLink
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+      link.click()
+    },
+    handleSurveyResume() {
+      if (!this.surveyOpened || document.hidden) return
+      if (Date.now() - this.surveyOpenedAt < 500) return
+
+      this.surveyOpened = false
+      this.getUserInfo()
+      this.getCurrentSurvey()
     },
     goAboutUs() {
       this.$router.push({ path: '/aboutUs' })
@@ -355,7 +405,15 @@ export default {
   activated() {
     this.getUserInfo()
     this.getCurrentSurvey()
-  }
+  },
+  mounted() {
+    window.addEventListener('focus', this.handleSurveyResume)
+    document.addEventListener('visibilitychange', this.handleSurveyResume)
+  },
+  beforeDestroy() {
+    window.removeEventListener('focus', this.handleSurveyResume)
+    document.removeEventListener('visibilitychange', this.handleSurveyResume)
+  },
 }
 </script>
 
@@ -564,12 +622,17 @@ export default {
     .activity-content {
       display: flex;
       align-items: center;
+      width: 100%;
+      padding: 0 12px;
+      box-sizing: border-box;
     }
     .task-name {
       font-size: 15px;
       font-weight: bold;
       margin-bottom: 5px;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .task-desc {

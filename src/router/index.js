@@ -49,6 +49,17 @@ export default new Router({
       }
     },
     {
+      path: '/questionnaireList',
+      name: '问卷调查',
+      component: () =>
+        import('../views/pointsManagement/questionnaireList.vue'),
+      meta: {
+        title: '问卷调查',
+        showRight: true,
+        showTab: true
+      }
+    },
+    {
       path: '/feedbackHome',
       name: '意见反馈',
       component: () =>

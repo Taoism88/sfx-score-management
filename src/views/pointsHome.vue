@@ -89,16 +89,13 @@
       <!-- 热门活动 -->
       <div class="section-title">热门活动</div>
       <div class="activity-grid">
-        <div v-if="surveyLoading" class="activity-card">加载中...</div>
-        <div v-else class="activity-card">
+        <div class="activity-card" @click="handleQuestionnaireEntry">
           <div class="activity-content">
             <div class="task-icon pink">
               <van-icon name="notes-o" color="#EE8A8B" size="24" />
             </div>
             <div class="task-info">
-              <div class="task-name" :title="surveyDisplayTitle">
-                {{ surveyDisplayTitle }}
-              </div>
+              <div class="task-name">问卷调查</div>
               <div class="task-desc">填写调查问卷得积分</div>
             </div>
           </div>
@@ -108,7 +105,8 @@
                 round
                 type="info"
                 class="task-btn"
-                @click="handleSurveyClick"
+                :loading="surveyLoading"
+                @click.stop="handleQuestionnaireEntry"
             >去完成</van-button
             >
           </div>
@@ -171,20 +169,11 @@ export default {
       rulesHtml: '', // 接口获取到的内容
       user: {},
       pointsValue: '',
-      showComingSoon: false, // 弹窗控制变量
-      timer: null, // 定时器引用
-      signedToday: false,
-      signInfo: null,
-      currentSurvey: null,
+      showComingSoon: false,
+      timer: null,
       surveyLoading: false,
-      surveyOpened: false,
-      surveyOpenedAt: 0,
-    }
-  },
-  computed: {
-    surveyDisplayTitle() {
-      return String(this.currentSurvey?.surveyTitle || '').trim()
-          || '填写问卷得积分'
+      signedToday: false,
+      signInfo: null
     }
   },
   methods: {
@@ -210,30 +199,11 @@ export default {
       }
     },
 
-    // 弹窗自动关闭逻辑
     autoCloseDialog() {
-      // 每次打开先清除之前的定时器，防止冲突
       if (this.timer) clearTimeout(this.timer)
-
-      // 5秒后自动将 v-model 置为 false
       this.timer = setTimeout(() => {
         this.showComingSoon = false
       }, 5000)
-    },
-    async getCurrentSurvey() {
-      this.surveyLoading = true
-      try {
-        const res = await getSurveyList({ pageNum: 1, pageSize: 100 })
-        const rows = res && Array.isArray(res.rows) ? res.rows : []
-        this.currentSurvey = res && res.code === 200
-          ? rows.find((survey) => this.isSurveyAvailable(survey)) || null
-          : null
-      } catch (error) {
-        console.error('获取问卷失败', error)
-        this.currentSurvey = null
-      } finally {
-        this.surveyLoading = false
-      }
     },
     parseSurveyTime(value) {
       if (!value) return null
@@ -273,60 +243,51 @@ export default {
       const hasNotEnded = offShelfTime === null || now < offShelfTime
       return hasStarted && hasNotEnded
     },
-    handleSurveyClick() {
-      const surveyLink = String(this.currentSurvey?.surveyLink || '').trim()
-      if (!/^https?:\/\//i.test(surveyLink)) {
-        this.showComingSoon = true
-        return
-      }
+    async hasAvailableSurvey() {
+      const pageSize = 100
+      let pageNum = 1
+      let loadedCount = 0
 
-      this.surveyOpened = true
-      this.surveyOpenedAt =Date.now()
-      const lanxin = window.lx
-      if (lanxin?.ui && typeof lanxin.ui.openView === 'function') {
-        try {
-          const openResult = lanxin.ui.openView({
-            mode: 'webview',
-            navigationBarBackgroundColor: '#1989fa',
-            navigationBarFrontStyle: 'white',
-            url: encodeURI(surveyLink),
-            useSplitScreen: false
-          })
-          if (openResult && typeof openResult.catch === 'function') {
-            openResult.catch((error) =>{
-              console.error('打开问卷失败', error)
-              this.surveyOpened = false
-              this.$toast.fail('打开问卷失败，请稍后重试')
-            })
-          }
-        } catch (error) {
-          console.error('打开问卷失败', error)
-          this.surveyOpened = false
-          this.$toast.fail('打开问卷失败，请稍后重试')
+      while (pageNum <= 100) {
+        const res = await getSurveyList({ pageNum, pageSize })
+        if (!res || res.code !== 200) {
+          throw new Error((res && res.msg) || '获取问卷失败')
         }
-        return
+
+        const source = res.data && typeof res.data === 'object' ? res.data : res
+        const rows = Array.isArray(source.rows) ? source.rows : []
+        if (rows.some((survey) => this.isSurveyAvailable(survey))) return true
+
+        loadedCount += rows.length
+        const total = Number(source.total)
+        const reachedEnd = rows.length === 0
+          || rows.length < pageSize
+          || (Number.isFinite(total) && loadedCount >= total)
+        if (reachedEnd) return false
+
+        pageNum += 1
       }
 
-      if (/Lanxin/i.test(window.navigator.userAgent)) {
-        this.surveyOpened = false
-        this.$toast.fail('加载中...')
-        return
+      return false
+    },
+    async handleQuestionnaireEntry() {
+      if (this.surveyLoading) return
+
+      this.surveyLoading = true
+      try {
+        if (await this.hasAvailableSurvey()) {
+          this.$router.push('/questionnaireList')
+        } else {
+          this.showComingSoon = true
+        }
+      } catch (error) {
+        console.error('获取问卷失败', error)
+        this.$toast.fail('问卷加载失败，请稍后重试')
+      } finally {
+        this.surveyLoading = false
       }
-
-      const link = document.createElement('a')
-      link.href = surveyLink
-      link.target = '_blank'
-      link.rel = 'noopener noreferrer'
-      link.click()
     },
-    handleSurveyResume() {
-      if (!this.surveyOpened || document.hidden) return
-      if (Date.now() - this.surveyOpenedAt < 500) return
 
-      this.surveyOpened = false
-      this.getUserInfo()
-      this.getCurrentSurvey()
-    },
     goAboutUs() {
       this.$router.push({ path: '/aboutUs' })
     },
@@ -406,20 +367,13 @@ export default {
   },
   created() {
     this.getUserInfo()
-    this.getCurrentSurvey()
   },
   activated() {
     this.getUserInfo()
-    this.getCurrentSurvey()
-  },
-  mounted() {
-    window.addEventListener('focus', this.handleSurveyResume)
-    document.addEventListener('visibilitychange', this.handleSurveyResume)
   },
   beforeDestroy() {
-    window.removeEventListener('focus', this.handleSurveyResume)
-    document.removeEventListener('visibilitychange', this.handleSurveyResume)
-  },
+    if (this.timer) clearTimeout(this.timer)
+  }
 }
 </script>
 
@@ -629,7 +583,8 @@ export default {
       display: flex;
       align-items: center;
       width: 100%;
-      padding: 0 12px;
+      min-width: 0;
+      padding: 0 8px;
       box-sizing: border-box;
     }
     .task-name {
@@ -671,10 +626,47 @@ export default {
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      min-width: 0;
       font-weight: bold;
       height: 100px;
       background: #f7f8fa;
       border-radius: 12px;
+    }
+
+    .activity-card .task-icon {
+      width: 40px;
+      height: 40px;
+      margin-right: 8px;
+    }
+
+    .activity-card .task-desc {
+      display: block;
+      overflow: visible;
+      font-size: clamp(9px, 2.6vw, 11px);
+      line-height: 1.35;
+      font-weight: 400;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    @media (max-width: 360px) {
+      .activity-grid {
+        gap: 8px;
+      }
+
+      .activity-content {
+        padding: 0 4px;
+      }
+
+      .activity-card .task-icon {
+        width: 36px;
+        height: 36px;
+        margin-right: 6px;
+      }
+
+      .activity-card .task-desc {
+        font-size: 9px;
+      }
     }
   }
 }

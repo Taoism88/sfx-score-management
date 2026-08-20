@@ -367,9 +367,16 @@ export default {
 .survey-time {
   display: flex;
   align-items: center;
-  font-size: 11px;
+  min-width: 0;
+  white-space: nowrap;
+  font-size: clamp(8px, 2.7vw, 11px);
   line-height: 1.5;
   color: #999;
+}
+
+.survey-time span {
+  min-width: 0;
+  white-space: nowrap;
 }
 
 .survey-time .van-icon {

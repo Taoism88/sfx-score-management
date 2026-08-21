@@ -1,19 +1,11 @@
 <!-- 积分账单 -->
 <template>
   <div class="points-bill">
-    <van-nav-bar
-      title="积分收支记录"
-      left-arrow
-      @click-left="onBack"
-      class="custom-nav"
-    >
-      <template #right>
-        <span class="nav-rule" @click="handleShowRules"> 规则 </span>
-      </template>
-    </van-nav-bar>
-
     <!-- 顶层积分卡片复用 -->
     <div class="top-card-wrap">
+      <div class="bill-actions">
+        <span class="bill-rule" @click="handleShowRules">规则</span>
+      </div>
       <div class="points-card mini">
         <div class="card-title">
           <van-icon name="star" color="#FFD700" size="25" />
@@ -120,9 +112,6 @@ export default {
         this.$toast.clear()
       }
     },
-    onBack() {
-      this.$router.back()
-    },
     getList() {
       getLedgersList(this.params)
         .then((res) => {
@@ -194,12 +183,23 @@ export default {
   min-height: 100vh;
   background-color: #fff;
 }
-.custom-nav {
-  background: #bde9ff !important;
-}
 .top-card-wrap {
   background: #bde9ff;
   padding: 10px 16px 20px;
+}
+.bill-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 28px;
+  margin-bottom: 4px;
+}
+.bill-rule {
+  padding: 4px 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #333;
+  cursor: pointer;
 }
 .points-card.mini {
   background: #fff;

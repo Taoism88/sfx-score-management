@@ -1,12 +1,5 @@
 <template>
   <div class="questionnaire-page">
-    <van-nav-bar
-      title="问卷调查"
-      left-arrow
-      class="custom-nav"
-      @click-left="onBack"
-    />
-
     <div class="page-banner">
       <div class="banner-icon">
         <van-icon name="notes-o" color="#ee8a8b" size="26" />
@@ -93,9 +86,6 @@ export default {
     }
   },
   methods: {
-    onBack() {
-      this.$router.replace('/home')
-    },
     async getList() {
       if (this.loading || this.finished) return
 
@@ -285,10 +275,6 @@ export default {
 .questionnaire-page {
   min-height: 100vh;
   background: #f7f8fa;
-}
-
-.custom-nav {
-  background: #bde9ff !important;
 }
 
 .page-banner {

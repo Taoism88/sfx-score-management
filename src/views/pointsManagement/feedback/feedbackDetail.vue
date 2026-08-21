@@ -1,12 +1,5 @@
 <template>
   <div class="feedback-detail">
-    <van-nav-bar
-      title="我的反馈"
-      left-arrow
-      @click-left="onBack"
-      class="custom-nav"
-    />
-
     <div class="list-wrap">
       <van-pull-refresh v-model="refreshing" @refresh="onRefresh">
         <van-list
@@ -91,9 +84,6 @@ export default {
       return map[status] || { text: '未知', color: 'gray' }
     },
 
-    onBack() {
-      this.$router.back()
-    },
 
     onLoad() {
       if (this.refreshing) {
@@ -172,9 +162,7 @@ export default {
   min-height: 100vh;
   background-color: #f7f8fa;
 }
-.custom-nav {
-  background: #bde9ff !important;
-}
+
 .list-wrap {
   padding: 12px;
 }

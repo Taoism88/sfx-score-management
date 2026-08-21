@@ -1,13 +1,6 @@
 <!-- 商飞行积分管理系统首页 -->
 <template>
   <div class="points-home">
-    <!-- 顶部导航栏 -->
-    <van-nav-bar title=" " left-arrow @click-left="onBack" class="custom-nav">
-      <template #right>
-        <span class="nav-rule" @click="handleShowRules"> 规则 </span>
-      </template>
-    </van-nav-bar>
-
     <!-- 顶部用户信息区域 -->
     <div class="header-section">
       <div class="user-info">
@@ -20,9 +13,12 @@
         /> -->
         <span class="username">{{ user.name }}</span>
       </div>
-      <!-- 右侧飞机吉祥物占位 -->
-      <div class="mascot">
-        <img :src="require('@/assets/images/feibao.png')" alt="mascot" />
+      <!-- 右侧规则入口和飞机吉祥物占位 -->
+      <div class="mascot-area">
+        <span class="rule-entry" @click="handleShowRules">规则</span>
+        <div class="mascot">
+          <img :src="require('@/assets/images/feibao.png')" alt="mascot" />
+        </div>
       </div>
     </div>
 
@@ -291,9 +287,6 @@ export default {
     goAboutUs() {
       this.$router.push({ path: '/aboutUs' })
     },
-    onBack() {
-      console.log('返回')
-    },
     toBill() {
       this.$router.push('/pointsBill') // 假设路由路径
     },
@@ -384,17 +377,6 @@ export default {
   flex-direction: column;
   height: 100%;
   background: linear-gradient(to bottom, #bde9ff 0%, #bde9ff 30%, #f7f8fa 50%);
-  .custom-nav {
-    background: transparent !important;
-  }
-  .custom-nav /deep/ .van-nav-bar__title {
-    color: #333;
-    font-weight: bold;
-  }
-  .nav-rule {
-    font-size: 14px;
-    color: #333;
-  }
   .header-section {
     padding: 20px;
     display: flex;
@@ -414,6 +396,22 @@ export default {
       font-size: 20px;
       font-weight: bold;
       color: #333;
+    }
+
+    .mascot-area {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .rule-entry {
+      margin-right: 6px;
+      margin-bottom: 2px;
+      padding: 4px 8px;
+      font-size: 14px;
+      line-height: 20px;
+      color: #333;
+      cursor: pointer;
     }
 
     .mascot img {

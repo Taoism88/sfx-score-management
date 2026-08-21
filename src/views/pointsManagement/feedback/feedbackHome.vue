@@ -1,22 +1,5 @@
 <template>
   <div class="feedback-home">
-    <van-nav-bar
-      title="意见反馈"
-      left-arrow
-      @click-left="onBack"
-      class="custom-nav"
-    >
-      <template #right>
-        <van-button
-          round
-          block
-          type="info"
-          style="height: 30px"
-          @click="toMyFeedback"
-          >我的反馈</van-button
-        >
-      </template>
-    </van-nav-bar>
     <van-sticky>
       <van-notice-bar
         left-icon="volume-o"
@@ -25,7 +8,12 @@
     </van-sticky>
     <div class="container">
       <div class="card">
-        <div class="section-title">选择您建议优化的场景</div>
+        <div class="feedback-card-header">
+          <div class="section-title">选择您建议优化的场景
+          </div><van-button round size="small" type="info" @click="toMyFeedback"
+        >我的反馈</van-button>
+        </div>
+
         <van-grid :column-num="3" :gutter="10" :border="false">
           <van-grid-item
             v-for="item in scenes"
@@ -137,9 +125,6 @@ export default {
     }
   },
   methods: {
-    onBack() {
-      this.$router.back()
-    },
     toMyFeedback() {
       this.showSuccess = false
       this.$router.push('/feedback-detail')
@@ -191,13 +176,6 @@ export default {
   min-height: 100vh;
   background-color: #f7f8fa;
 }
-.custom-nav {
-  background: #bde9ff !important;
-}
-.nav-link {
-  font-size: 14px;
-  color: #333;
-}
 
 .container {
   padding: 16px;
@@ -216,6 +194,19 @@ export default {
   font-weight: bold;
   margin: 10px 12px;
   color: #333;
+}
+
+.feedback-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 12px;
+}
+
+.feedback-card-header .section-title {
+  flex: 1;
+  min-width: 0;
 }
 
 .scene-item {

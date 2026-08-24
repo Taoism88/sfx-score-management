@@ -109,6 +109,21 @@
         </div>
         <div class="activity-card">敬请期待</div>
       </div>
+
+      <!-- 积分商城 -->
+      <div class="section-title mall-section-title">积分商城</div>
+      <div class="mall-entry-card" @click="toPointsMall">
+        <div class="mall-entry-icon">
+          <van-icon name="shop-o" color="#3478F6" size="28" />
+        </div>
+        <div class="mall-entry-copy">
+          <div class="mall-entry-name">积分商城</div>
+          <div class="mall-entry-desc">积分兑换精选好物，更多商品持续上新</div>
+        </div>
+        <div class="mall-entry-action">
+          去逛逛 <van-icon name="arrow" />
+        </div>
+      </div>
     </div>
     <div class="about-link" @click="goAboutUs">
       <van-icon
@@ -293,6 +308,9 @@ export default {
     toFeedback() {
       this.$router.push('/feedbackHome') // 假设路由路径
     },
+    toPointsMall() {
+      this.$router.push('/pointsMall')
+    },
     async toSignIn() {
       try {
         // 已签到
@@ -375,7 +393,9 @@ export default {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background: linear-gradient(to bottom, #bde9ff 0%, #bde9ff 30%, #f7f8fa 50%);
   .header-section {
     padding: 20px;
@@ -455,7 +475,7 @@ export default {
     background: #fff;
     margin-top: 10px; /* 衔接效果 */
     border-radius: 20px 20px 0 0;
-    height: 100%;
+    flex: 1;
 
     .section-title {
       font-size: 18px;
@@ -577,6 +597,9 @@ export default {
     .task-icon.blue {
       background: #ebf3ff;
     }
+    .task-icon.mall {
+      background: #eef4ff;
+    }
     .activity-content {
       display: flex;
       align-items: center;
@@ -647,6 +670,62 @@ export default {
       word-break: break-word;
     }
 
+    .mall-section-title {
+      margin-top: 26px;
+    }
+
+    .mall-entry-card {
+      min-height: 92px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      border: 1px solid #f0f2f5;
+      border-radius: 14px;
+      background: #f7f8fa;
+      box-shadow: none;
+    }
+
+    .mall-entry-icon {
+      width: 52px;
+      height: 52px;
+      flex: 0 0 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      background: #ebf3ff;
+    }
+
+    .mall-entry-copy {
+      min-width: 0;
+      margin-left: 13px;
+      flex: 1;
+    }
+
+    .mall-entry-name {
+      margin-bottom: 6px;
+      color: #263442;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .mall-entry-desc {
+      overflow: hidden;
+      color: #8c98a5;
+      font-size: 11px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mall-entry-action {
+      margin-left: 10px;
+      display: flex;
+      align-items: center;
+      color: #3478f6;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
     @media (max-width: 360px) {
       .activity-grid {
         gap: 8px;
@@ -670,10 +749,8 @@ export default {
 }
 
 .about-link {
-  position: absolute;
-  bottom: 20px; /* 距离底部 20px 可调 */
-  left: 50%;
-  transform: translateX(-50%);
+  align-self: center;
+  margin: 24px 0 calc(20px + env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
   font-size: 14px;

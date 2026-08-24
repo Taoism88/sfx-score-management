@@ -49,10 +49,30 @@ export default new Router({
       }
     },
     {
+      path: '/pointsMall',
+      name: '积分商城',
+      component: () => import('../views/pointsManagement/pointsMall/index.vue'),
+      meta: {
+        title: '积分商城',
+        showRight: true,
+        showTab: true
+      }
+    },
+    {
+      path: '/pointsMall/goods/:goodsId',
+      name: '商品详情',
+      component: () => import('../views/pointsManagement/pointsMall/goodsDetail.vue'),
+      meta: {
+        title: '商品详情',
+        showRight: true,
+        showTab: true
+      }
+    },
+    {
       path: '/questionnaireList',
       name: '问卷调查',
       component: () =>
-        import('../views/pointsManagement/questionnaireList.vue'),
+          import('../views/pointsManagement/questionnaireList.vue'),
       meta: {
         title: '问卷调查',
         showRight: true,
@@ -63,7 +83,7 @@ export default new Router({
       path: '/feedbackHome',
       name: '意见反馈',
       component: () =>
-        import('../views/pointsManagement/feedback/feedbackHome.vue'),
+          import('../views/pointsManagement/feedback/feedbackHome.vue'),
       meta: {
         title: '意见反馈',
         showRight: true,
@@ -74,7 +94,7 @@ export default new Router({
       path: '/feedback-detail',
       name: '我的反馈',
       component: () =>
-        import('../views/pointsManagement/feedback/feedbackDetail.vue'),
+          import('../views/pointsManagement/feedback/feedbackDetail.vue'),
       meta: {
         title: '我的反馈',
         showRight: true,
@@ -84,7 +104,7 @@ export default new Router({
     {
       path: '/versionHistory',
       component: () =>
-        import('../views/sharedPlatform/component/versionHistory.vue'),
+          import('../views/sharedPlatform/component/versionHistory.vue'),
       meta: {
         title: '历史版本记录'
       }

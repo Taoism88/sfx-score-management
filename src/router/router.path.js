@@ -6,6 +6,12 @@ export default {
   home: {
     component: () => import('../views/pointsHome.vue')
   },
+  pointsMall: {
+    component: () => import('../views/pointsManagement/pointsMall/index.vue')
+  },
+  pointsMallGoodsDetail: {
+    component: () => import('../views/pointsManagement/pointsMall/goodsDetail.vue')
+  },
   appIndex: {
     component: () => import('../views/appIndex.vue')
   },

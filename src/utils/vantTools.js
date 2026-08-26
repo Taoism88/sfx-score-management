@@ -46,6 +46,7 @@ import {
   Switch,
   Grid,
   GridItem,
+  Stepper,
   Loading
 } from 'vant'
 
@@ -95,4 +96,5 @@ Vue.use(Progress)
 Vue.use(Switch)
 Vue.use(Grid)
 Vue.use(GridItem)
+Vue.use(Stepper)
 Vue.use(Loading)

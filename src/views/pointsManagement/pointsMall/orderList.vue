@@ -2,10 +2,22 @@
   <div class="order-page">
     <van-nav-bar title="我的兑换订单" left-arrow fixed placeholder @click-left="backToMall" />
     <section class="order-search">
-      <van-search v-model.trim="query.goodsName" shape="round" placeholder="搜索商品名称" @search="loadOrders" @clear="loadOrders" />
-      <van-field v-model.trim="query.orderNo" clearable label="订单编号" placeholder="可输入订单编号查询">
-        <template #button><van-button size="small" type="info" @click="loadOrders">查询</van-button></template>
-      </van-field>
+      <div class="filter-title"><van-icon name="filter-o" />订单筛选</div>
+      <div class="filter-row">
+        <van-search
+          class="goods-search"
+          v-model.trim="query.goodsName"
+          shape="round"
+          placeholder="搜索商品名称"
+          @search="loadOrders"
+          @clear="loadOrders"
+        />
+        <van-button class="filter-button" size="small" type="info" round @click="loadOrders">搜索</van-button>
+      </div>
+      <div class="filter-row">
+        <van-field class="order-number-field" v-model.trim="query.orderNo" clearable left-icon="orders-o" placeholder="输入订单编号查询" />
+        <van-button class="filter-button" size="small" type="info" round @click="loadOrders">查询</van-button>
+      </div>
     </section>
     <van-tabs v-model="activeStatus" sticky :offset-top="46" color="#3478f6" @change="changeStatus">
       <van-tab v-for="item in statusTabs" :key="item.value" :title="item.label" :name="item.value" />
@@ -89,9 +101,17 @@ export default {
 
 <style scoped lang="less">
 .order-page { min-height: 100vh; background: #f5f7fa; }
-.order-search { background: #fff; }
-.order-search /deep/ .van-search { padding-bottom: 4px; }
-.order-search /deep/ .van-field__label { width: 68px; }
+.order-search { margin: 12px 14px 10px; padding: 12px; border: 1px solid #edf1f7; border-radius: 14px; background: #fff; box-shadow: 0 5px 18px rgba(52, 120, 246, 0.07); }
+.filter-title { display: flex; align-items: center; margin: 0 4px 8px; color: #303b47; font-size: 14px; font-weight: 600; }
+.filter-title /deep/ .van-icon { margin-right: 6px; color: #3478f6; font-size: 16px; }
+.filter-row { display: flex; align-items: center; gap: 10px; }
+.filter-row + .filter-row { margin-top: 10px; }
+.goods-search { flex: 1; min-width: 0; padding: 0; background: transparent; }
+.order-search /deep/ .van-search__content { height: 40px; background: #f5f7fa; }
+.order-search /deep/ .van-search__field { align-items: center; }
+.order-number-field { flex: 1; min-width: 0; height: 40px; padding: 8px 12px; border-radius: 20px; background: #f5f7fa; }
+.order-number-field /deep/ .van-field__left-icon { margin-right: 7px; color: #929ba5; }
+.filter-button { flex: 0 0 60px; width: 60px; height: 36px; border: 0; background: linear-gradient(135deg, #4092ff, #2377ed); box-shadow: 0 3px 8px rgba(52, 120, 246, 0.2); }
 .loading-wrap { padding-top: 80px; text-align: center; }
 .order-list { padding: 12px 14px 24px; }
 .order-item { margin-bottom: 11px; padding: 14px; border-radius: 14px; background: #fff; box-shadow: 0 4px 14px rgba(31, 45, 61, 0.05); }

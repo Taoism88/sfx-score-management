@@ -12,6 +12,15 @@ export default {
   pointsMallGoodsDetail: {
     component: () => import('../views/pointsManagement/pointsMall/goodsDetail.vue')
   },
+  pointsMallCheckout: {
+    component: () => import('../views/pointsManagement/pointsMall/checkout.vue')
+  },
+  pointsMallOrderList: {
+    component: () => import('../views/pointsManagement/pointsMall/orderList.vue')
+  },
+  pointsMallOrderDetail: {
+    component: () => import('../views/pointsManagement/pointsMall/orderDetail.vue')
+  },
   appIndex: {
     component: () => import('../views/appIndex.vue')
   },

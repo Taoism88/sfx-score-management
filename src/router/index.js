@@ -69,6 +69,36 @@ export default new Router({
       }
     },
     {
+      path: '/pointsMall/checkout',
+      name: '确认兑换',
+      component: () => import('../views/pointsManagement/pointsMall/checkout.vue'),
+      meta: {
+        title: '确认兑换',
+        showRight: true,
+        showTab: true
+      }
+    },
+    {
+      path: '/pointsMall/orders',
+      name: '我的兑换订单',
+      component: () => import('../views/pointsManagement/pointsMall/orderList.vue'),
+      meta: {
+        title: '我的兑换订单',
+        showRight: true,
+        showTab: true
+      }
+    },
+    {
+      path: '/pointsMall/orders/:orderId',
+      name: '兑换订单详情',
+      component: () => import('../views/pointsManagement/pointsMall/orderDetail.vue'),
+      meta: {
+        title: '兑换订单详情',
+        showRight: true,
+        showTab: true
+      }
+    },
+    {
       path: '/questionnaireList',
       name: '问卷调查',
       component: () =>

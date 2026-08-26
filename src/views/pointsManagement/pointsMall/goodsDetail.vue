@@ -21,6 +21,7 @@
       </section>
       <section class="card detail-card">
         <h2>兑换说明</h2>
+        <div class="detail-row"><span>兑换数量</span><van-stepper v-model="quantity" integer :min="1" :max="Math.max(1, Number(goods.stockAvailable) || 1)" /></div>
         <div class="detail-row"><span>商品类型</span><strong>{{ formatGoodsType(goods.goodsType) }}</strong></div>
         <div class="detail-row"><span>每月限兑</span><strong>{{ formatLimit(goods.monthlyLimit) }}</strong></div>
         <div v-if="goods.goodsType === 'virtual'" class="detail-row"><span>权益有效期</span><strong>{{ goods.virtualValidDays || 0 }} 天</strong></div>
@@ -30,7 +31,11 @@
         <h2>商品详情</h2>
         <p>{{ goods.description || '暂无商品说明' }}</p>
       </section>
-      <div class="unavailable-tip">当前仅开放商品浏览，兑换功能暂未开放</div>
+      <div class="detail-bottom">
+        <button type="button" class="home-action" @click="backToMall"><van-icon name="home-o" /><span>主页</span></button>
+        <van-button round class="cart-action" :disabled="!canExchange" @click="handleAddCart">加入购物车</van-button>
+        <van-button round type="info" class="exchange-action" :disabled="!canExchange" @click="toCheckout">立即兑换</van-button>
+      </div>
     </template>
     <van-empty v-else description="商品不存在或已下架" />
   </div>
@@ -38,11 +43,15 @@
 
 <script>
 import { getGoodsDetail } from '@/api/pointsMall'
+import { addToCart } from '@/utils/pointsMallCart'
 
 export default {
   name: 'PointsMallGoodsDetail',
   data() {
-    return { loading: false, goods: {} }
+    return { loading: false, goods: {}, quantity: 1 }
+  },
+  computed: {
+    canExchange() { return String(this.goods.status) === '1' && Number(this.goods.stockAvailable) > 0 }
   },
   created() {
     this.loadDetail()
@@ -69,13 +78,25 @@ export default {
     },
     formatLimit(limit) {
       return Number(limit) > 0 ? `每月 ${limit} 件` : '不限'
+    },
+    handleAddCart() {
+      if (!this.canExchange) { this.$toast('商品库存不足或已经下架'); return }
+      addToCart(this.goods, this.quantity)
+      this.$toast.success('已加入购物车')
+    },
+    toCheckout() {
+      if (!this.canExchange) { this.$toast('商品库存不足或已经下架'); return }
+      this.$router.push({ path: '/pointsMall/checkout', query: { goodsId: this.goods.goodsId, quantity: this.quantity } })
+    },
+    backToMall() {
+      this.$router.replace({ path: '/pointsMall', query: { tab: 0 } })
     }
   }
 }
 </script>
 
 <style scoped lang="less">
-.goods-detail-page { min-height: 100vh; padding-bottom: calc(24px + env(safe-area-inset-bottom)); background: #f5f7fa; }
+.goods-detail-page { min-height: 100vh; padding-bottom: calc(82px + env(safe-area-inset-bottom)); background: #f5f7fa; }
 .loading-wrap { padding: 100px 0; text-align: center; }
 .cover-wrap { height: 280px; background: #eef2f5; }
 .cover-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #b7c0c9; }
@@ -92,5 +113,9 @@ export default {
 .detail-row:last-child { border-bottom: 0; }
 .detail-row strong { color: #3c4650; font-weight: 500; }
 .description-card p { margin: 0; color: #66717d; font-size: 13px; line-height: 1.8; white-space: pre-wrap; }
-.unavailable-tip { margin: 18px 16px 0; padding: 12px; border-radius: 10px; color: #8c96a0; background: #edf0f3; text-align: center; font-size: 12px; }
+.detail-bottom { min-height: 64px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); position: fixed; right: 0; bottom: 0; left: 0; z-index: 3; display: flex; align-items: center; gap: 9px; border-top: 1px solid #edf0f3; background: #fff; }
+.home-action { width: 48px; border: 0; display: flex; align-items: center; flex-direction: column; color: #596572; background: transparent; font-size: 9px; }
+.home-action /deep/ .van-icon { margin-bottom: 3px; font-size: 22px; }
+.detail-bottom /deep/ .van-button { height: 40px; flex: 1; }
+.cart-action { color: #3478f6; border-color: #3478f6; }
 </style>

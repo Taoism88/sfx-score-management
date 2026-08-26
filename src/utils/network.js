@@ -82,7 +82,7 @@ axios.interceptors.response.use((response) => {
       return Promise.resolve(response)
     } else if (response.data.code === 500) {
       Toast.fail({
-        message: '500\n服务器错误',
+        message: response.data.msg || '服务器错误',
         duration: 1500,
         forbidClick: true,
       })

@@ -45,7 +45,8 @@ import {
   TabbarItem,
   Switch,
   Grid,
-  GridItem
+  GridItem,
+  Loading
 } from 'vant'
 
 Vue.use(Tabbar)
@@ -94,3 +95,4 @@ Vue.use(Progress)
 Vue.use(Switch)
 Vue.use(Grid)
 Vue.use(GridItem)
+Vue.use(Loading)

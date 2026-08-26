@@ -151,7 +151,7 @@ export default {
 .goods-copy div { margin-top: auto; display: flex; justify-content: space-between; color: #8d969f; font-size: 11px; }
 .goods-copy b { color: #ff943d; }
 .receiver-card, .remark-card { padding-bottom: 5px; }
-.receiver-card /deep/ .van-cell, .remark-card /deep/ .van-cell { padding-right: 0; padding-left: 0; }
+.receiver-card /deep/ .van-cell, .remark-card /deep/ .van-cell { padding-right: 0;}
 .result-row { padding: 9px 0; display: flex; justify-content: space-between; color: #53606d; font-size: 12px; }
 .result-row strong { color: #25a66a; }
 .result-row.failed strong { max-width: 55%; color: #ee5d5d; text-align: right; }

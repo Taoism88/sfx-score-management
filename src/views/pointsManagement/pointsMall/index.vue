@@ -18,9 +18,14 @@
         v-model.trim="query.goodsName"
         shape="round"
         placeholder="搜索商品名称"
-        @search="loadGoods"
+        show-action
+        @search="handleSearch"
         @clear="loadGoods"
-      />
+      >
+        <template #action>
+          <div class="search-action" @click="handleSearch">搜索</div>
+        </template>
+      </van-search>
       <div class="type-tabs">
         <button
           v-for="item in typeOptions"
@@ -288,20 +293,23 @@ export default {
     async loadGoods() {
       this.loading = true
       try {
-        const res = await getGoodsList({ ...this.query })
+        const keyword = String(this.query.goodsName || '').trim()
+        const res = await getGoodsList({ ...this.query, goodsName: keyword })
         if (!res || res.code !== 200) {
           throw new Error((res && res.msg) || '商品加载失败')
         }
         const data = res.data
+        let goodsList = []
         if (Array.isArray(data)) {
-          this.goodsList = data
+          goodsList = data
         } else if (data && Array.isArray(data.rows)) {
-          this.goodsList = data.rows
+          goodsList = data.rows
         } else if (Array.isArray(res.rows)) {
-          this.goodsList = res.rows
-        } else {
-          this.goodsList = []
+          goodsList = res.rows
         }
+        this.goodsList = keyword
+            ? goodsList.filter((item) => String(item.goodsName || '').includes(keyword))
+            : goodsList
       } catch (error) {
         console.error('查询商品失败', error)
         this.goodsList = []
@@ -309,6 +317,10 @@ export default {
       } finally {
         this.loading = false
       }
+    },
+    handleSearch() {
+      this.query.goodsName = String(this.query.goodsName || '').trim()
+      this.loadGoods()
     },
     selectType(type) {
       if (this.query.goodsType === type) return
@@ -418,6 +430,19 @@ export default {
 }
 .mall-toolbar /deep/ .van-search {
   padding: 4px 0 10px;
+}
+.search-action {
+  height: 34px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  border-radius: 17px;
+  color: #fff;
+  background: linear-gradient(135deg, #3478f6, #61adff);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
 }
 .type-tabs {
   display: flex;

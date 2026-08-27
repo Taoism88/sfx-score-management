@@ -1,6 +1,5 @@
 <template>
   <div class="order-detail-page">
-    <van-nav-bar title="订单详情" left-arrow fixed placeholder @click-left="$router.back()" />
     <div v-if="loading" class="loading-wrap"><van-loading color="#1989fa">加载订单中</van-loading></div>
     <template v-else-if="order.orderId">
       <section class="status-card"><van-icon :name="statusIcon" /><div><strong>{{ statusLabel(order.orderStatus) }}</strong><span>{{ statusHint }}</span></div></section>

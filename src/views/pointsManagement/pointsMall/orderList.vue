@@ -1,6 +1,5 @@
 <template>
   <div class="order-page">
-    <van-nav-bar title="我的兑换订单" left-arrow fixed placeholder @click-left="backToMall" />
     <section class="order-search">
       <div class="filter-title"><van-icon name="filter-o" />订单筛选</div>
       <div class="filter-row">

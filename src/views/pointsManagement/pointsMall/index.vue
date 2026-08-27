@@ -188,7 +188,7 @@
       </section>
     </div>
 
-    <van-tabbar v-model="activeTab" fixed safe-area-inset-bottom active-color="#3478f6" inactive-color="#6f7782">
+    <van-tabbar v-model="activeTab" class="mall-tabbar" fixed safe-area-inset-bottom active-color="#3478f6" inactive-color="#6f7782">
       <van-tabbar-item icon="home-o">首页</van-tabbar-item>
       <van-tabbar-item icon="apps-o">分类</van-tabbar-item>
       <van-tabbar-item icon="cart-o">购物车</van-tabbar-item>
@@ -599,7 +599,7 @@ export default {
 .cart-copy b { color: #ff943d; font-size: 12px; }
 .cart-copy /deep/ .van-stepper__input { width: 28px; }
 .cart-delete { margin-left: 6px; border: 0; color: #ee5d5d; background: transparent; font-size: 11px; }
-.cart-checkout { min-height: 64px; padding: 8px 14px; position: fixed; right: 0; bottom: calc(50px + env(safe-area-inset-bottom)); left: 0; z-index: 2; display: flex; align-items: center; border-top: 1px solid #edf0f3; background: #fff; }
+.cart-checkout { min-height: 64px; padding: 8px 14px; position: fixed; right: 0; bottom: calc(70px + env(safe-area-inset-bottom)); left: 0; z-index: 2; display: flex; align-items: center; border-top: 1px solid #edf0f3; background: #fff; }
 .select-all { display: flex; align-items: center; color: #7d8791; font-size: 12px; }
 .check-circle { width: 20px; height: 20px; margin-right: 6px; border: 1px solid #c8cfd6; border-radius: 50%; }
 .checkout-total { margin-left: auto; margin-right: 10px; display: flex; flex-direction: column; align-items: flex-end; }
@@ -623,6 +623,7 @@ export default {
 .order-status-list { margin-top: 20px; display: grid; grid-template-columns: repeat(4, 1fr); }
 .order-status-list button { border: 0; display: flex; align-items: center; flex-direction: column; color: #394550; background: transparent; font-size: 11px; }
 .order-status-list button /deep/ .van-icon { margin-bottom: 8px; color: #35404b; font-size: 27px; }
+.mall-page /deep/ .mall-tabbar { right: 10px; bottom: 20px; left: 10px; width: auto; }
 .mall-page /deep/ .van-tabbar-item__icon { font-size: 23px; }
 .mall-page /deep/ .van-tabbar-item__text { margin-top: 1px; font-size: 10px; }
 </style>

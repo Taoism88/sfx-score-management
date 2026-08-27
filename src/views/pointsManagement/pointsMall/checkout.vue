@@ -1,6 +1,5 @@
 <template>
   <div class="checkout-page">
-    <van-nav-bar title="确认兑换" left-arrow fixed placeholder @click-left="$router.back()" />
     <div v-if="loading" class="loading-wrap"><van-loading color="#1989fa">核对商品中</van-loading></div>
     <template v-else>
       <section class="checkout-card goods-card">
@@ -157,7 +156,8 @@ export default {
 .result-row.failed strong { max-width: 55%; color: #ee5d5d; text-align: right; }
 .checkout-bottom { min-height: 66px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); position: fixed; right: 0; bottom: 0; left: 0; z-index: 3; display: flex; align-items: center; border-top: 1px solid #edf0f3; background: #fff; }
 .checkout-bottom div { min-width: 0; margin-right: auto; display: flex; flex-direction: column; }
-.checkout-bottom span, .checkout-bottom small { color: #929ca6; font-size: 9px; }
+.checkout-bottom span, .checkout-bottom small { color: #fff; font-size: 15px; }
 .checkout-bottom strong { margin: 2px 0; color: #ff8a32; font-size: 17px; }
-.checkout-bottom /deep/ .van-button { min-width: 108px; }
+.checkout-bottom /deep/ .van-button { min-width: 108px; color: #fff; font-weight: 600; text-shadow: 0 1px 2px rgba(0, 70, 170, 0.18)}
+.checkout-bottom /deep/ .van-button--disabled { color: rgba(255, 255, 255, 0.88); background: #8fc1fb; opacity: 1; }
 </style>

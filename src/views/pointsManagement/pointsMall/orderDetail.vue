@@ -8,7 +8,7 @@
       <section v-if="hasReceiver" class="detail-card"><h2>收货信息</h2><detail-row label="收件人" :value="order.receiverName" /><detail-row label="收件电话" :value="order.receiverMobile" /><detail-row label="收件地址" :value="order.receiverAddress" multiline /></section>
       <section class="detail-card"><h2>时间信息</h2><detail-row label="兑换时间" :value="formatTime(order.exchangeTime)" /><detail-row label="发放/领取时间" :value="formatTime(order.deliverTime)" /><detail-row label="领取过期时间" :value="formatTime(order.expireTime)" /><detail-row label="创建时间" :value="formatTime(order.createTime)" /></section>
       <section class="detail-card"><h2>其他信息</h2><detail-row label="创建人" :value="order.createBy" /><detail-row label="备注" :value="order.remark" multiline /></section>
-      <div v-if="canOperate" class="detail-actions"><van-button v-if="canCancel" round block @click="cancelOrder">取消订单</van-button><van-button v-if="String(order.orderStatus) === '1'" round block type="info" @click="receiveOrder">确认领取</van-button></div>
+      <div v-if="canOperate" class="detail-actions"><van-button v-if="String(order.orderStatus) === '0' || (String(order.orderStatus) === '1' && (String(order.goodsType || '').toLowerCase() === 'virtual' || !hasReceiver))" round block @click="cancelOrder">取消订单</van-button><van-button v-if="String(order.orderStatus) === '1'" round block type="info" @click="receiveOrder">确认领取</van-button></div>
     </template>
     <van-empty v-else description="订单不存在或无权查看" />
   </div>
@@ -17,6 +17,12 @@
 <script>
 import { cancelExchangeOrder, getExchangeOrderDetail, receiveExchangeOrder } from '@/api/pointsMall'
 
+function canCancelExchange(order = {}) {
+  const status = String(order.orderStatus)
+  const isVirtual = String(order.goodsType || '').toLowerCase() === 'virtual' ||
+      !(order.receiverName || order.receiverMobile || order.receiverAddress)
+  return status === '0' || (status === '1' && isVirtual)
+}
 const DetailRow = {
   props: { label: String, value: [String, Number], multiline: Boolean },
   methods: { display(value) { return value === null || value === '' || typeof value === 'undefined' ? '--' : value } },
@@ -33,8 +39,15 @@ export default {
   components: { DetailRow },
   data() { return { loading: false, order: {} } },
   computed: {
-    canCancel() { return String(this.order.orderStatus) === '0' },
-    canOperate() { return this.canCancel || String(this.order.orderStatus) === '1' },
+    //isVirtualOrder() {
+      //if (String(this.order.goodsType || '').toLowerCase() === 'virtual') return true
+      //return !this.hasReceiver
+    //},
+    //canCancel() {
+      //const status = String(this.order.orderStatus)
+      //return status === '0' || (status === '1' && this.isVirtualOrder)
+    //},
+    canOperate() { return canCancelExchange(this.order) || String(this.order.orderStatus) === '1' },
     hasReceiver() { return Boolean(this.order.receiverName || this.order.receiverMobile || this.order.receiverAddress) },
     statusIcon() { return ({ '0': 'clock-o', '1': 'logistics', '2': 'checked', '3': 'close', '4': 'warning-o', '5': 'revoke' })[String(this.order.orderStatus)] || 'question-o' },
     statusHint() { return ({ '0': '订单等待管理员确认，可在确认前取消', '1': '商品已兑换，请领取后及时确认', '2': '商品已经领取，订单已完成', '3': '订单已取消，积分和库存已退回', '4': '订单已超过领取有效期', '5': '订单已退回' })[String(this.order.orderStatus)] || '请查看订单信息' }
@@ -53,8 +66,8 @@ export default {
     statusLabel(status) { return ({ '0': '待确认', '1': '已兑换/待领取', '2': '已领取', '3': '已取消', '4': '已过期', '5': '已退回' })[String(status)] || '未知状态' },
     formatTime(value) { return value ? String(value).replace('T', ' ').replace(/\.\d{3}(?:[+-]\d{2}:\d{2}|Z)?$/, '') : '--' },
     async cancelOrder() {
-      if (!this.canCancel) {
-        this.$toast('仅待确认订单可以取消')
+      if (!canCancelExchange(this.order)) {
+        this.$toast('当前订单状态不允许取消')
         return
       }
       try { await this.$dialog.confirm({ title: '取消订单', message: '取消后积分和库存将自动退回，是否继续？' }) } catch (error) { return }

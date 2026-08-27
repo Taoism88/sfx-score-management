@@ -361,7 +361,8 @@ export default {
         const pointRes = await getPointsSummary()
         console.log('pointRes', pointRes)
         if (pointRes.code === 200) {
-          this.pointsValue = pointRes.data.totalPoints
+          const pointData = pointRes.data || {}
+          this.pointsValue = pointData.availablePoints ?? 0
         }
         // 查询签到状态
         const signRes = await getSignInStatus()

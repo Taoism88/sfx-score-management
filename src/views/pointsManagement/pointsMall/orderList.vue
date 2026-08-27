@@ -27,7 +27,7 @@
       <article v-for="order in orders" :key="order.orderId" class="order-item" @click="toDetail(order.orderId)">
         <div class="order-top"><span>{{ order.orderNo || '--' }}</span><strong :class="`status-${order.orderStatus}`">{{ statusLabel(order.orderStatus) }}</strong></div>
         <div class="order-goods"><div><strong>{{ order.goodsName || '未命名商品' }}</strong><span>商品ID {{ value(order.goodsId) }} · 数量 {{ value(order.quantity) }}</span></div><b>{{ value(order.totalPoints) }} 积分</b></div>
-        <div class="order-meta"><span>{{ formatTime(order.exchangeTime || order.createTime) }}</span><div><van-button v-if="String(order.orderStatus) === '0'" size="small" round @click.stop="cancelOrder(order)">取消订单</van-button><van-button v-if="String(order.orderStatus) === '1'" size="small" round type="info" @click.stop="receiveOrder(order)">确认领取</van-button></div></div>
+        <div class="order-meta"><span>{{ formatTime(order.exchangeTime || order.createTime) }}</span><div><van-button v-if="canCancelOrder(order)" size="small" round @click.stop="cancelOrder(order)">取消订单</van-button><van-button v-if="String(order.orderStatus) === '1'" size="small" round type="info" @click.stop="receiveOrder(order)">确认领取</van-button></div></div>
       </article>
     </section>
   </div>
@@ -78,8 +78,13 @@ export default {
       if (!value) return '--'
       return String(value).replace('T', ' ').replace(/\.\d{3}(?:[+-]\d{2}:\d{2}|Z)?$/, '')
     },
+    canCancelOrder(order) { return String(order.orderStatus) === '0' },
     toDetail(orderId) { this.$router.push(`/pointsMall/orders/${orderId}`) },
     async cancelOrder(order) {
+      if (!this.canCancelOrder(order)) {
+        this.$toast('仅待确认订单可以取消')
+        return
+      }
       try { await this.$dialog.confirm({ title: '取消订单', message: '取消后积分和库存将自动退回，是否继续？' }) } catch (error) { return }
       const res = await cancelExchangeOrder(order.orderId)
       if (!res || res.code !== 200) { this.$toast.fail((res && res.msg) || '取消失败'); return }

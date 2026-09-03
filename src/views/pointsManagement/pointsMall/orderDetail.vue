@@ -8,7 +8,7 @@
       <section v-if="hasReceiver" class="detail-card"><h2>收货信息</h2><detail-row label="收件人" :value="order.receiverName" /><detail-row label="收件电话" :value="order.receiverMobile" /><detail-row label="收件地址" :value="order.receiverAddress" multiline /></section>
       <section class="detail-card"><h2>时间信息</h2><detail-row label="兑换时间" :value="formatTime(order.exchangeTime)" /><detail-row label="发放/领取时间" :value="formatTime(order.deliverTime)" /><detail-row label="领取过期时间" :value="formatTime(order.expireTime)" /><detail-row label="创建时间" :value="formatTime(order.createTime)" /></section>
       <section class="detail-card"><h2>其他信息</h2><detail-row label="创建人" :value="order.createBy" /><detail-row label="备注" :value="order.remark" multiline /></section>
-      <div v-if="canOperate" class="detail-actions"><van-button v-if="String(order.orderStatus) === '0' || (String(order.orderStatus) === '1' && (String(order.goodsType || '').toLowerCase() === 'virtual' || !hasReceiver))" round block @click="cancelOrder">取消订单</van-button><van-button v-if="String(order.orderStatus) === '1'" round block type="info" @click="receiveOrder">确认领取</van-button></div>
+      <div v-if="canOperate" class="detail-actions"><van-button v-if="String(order.orderStatus) === '0'" round block @click="cancelOrder">取消订单</van-button><van-button v-if="String(order.orderStatus) === '1'" round block type="info" @click="receiveOrder">确认领取</van-button></div>
     </template>
     <van-empty v-else description="订单不存在或无权查看" />
   </div>
@@ -18,10 +18,7 @@
 import { cancelExchangeOrder, getExchangeOrderDetail, receiveExchangeOrder } from '@/api/pointsMall'
 
 function canCancelExchange(order = {}) {
-  const status = String(order.orderStatus)
-  const isVirtual = String(order.goodsType || '').toLowerCase() === 'virtual' ||
-      !(order.receiverName || order.receiverMobile || order.receiverAddress)
-  return status === '0' || (status === '1' && isVirtual)
+  return String(order.orderStatus) === '0'
 }
 const DetailRow = {
   props: { label: String, value: [String, Number], multiline: Boolean },
@@ -39,14 +36,6 @@ export default {
   components: { DetailRow },
   data() { return { loading: false, order: {} } },
   computed: {
-    //isVirtualOrder() {
-      //if (String(this.order.goodsType || '').toLowerCase() === 'virtual') return true
-      //return !this.hasReceiver
-    //},
-    //canCancel() {
-      //const status = String(this.order.orderStatus)
-      //return status === '0' || (status === '1' && this.isVirtualOrder)
-    //},
     canOperate() { return canCancelExchange(this.order) || String(this.order.orderStatus) === '1' },
     hasReceiver() { return Boolean(this.order.receiverName || this.order.receiverMobile || this.order.receiverAddress) },
     statusIcon() { return ({ '0': 'clock-o', '1': 'logistics', '2': 'checked', '3': 'close', '4': 'warning-o', '5': 'revoke' })[String(this.order.orderStatus)] || 'question-o' },

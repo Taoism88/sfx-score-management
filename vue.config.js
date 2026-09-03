@@ -47,7 +47,8 @@ module.exports = {
         // target: `http://6.40.15.196:8090`,
         // target: `http://10.36.165.222:8090`,
         // target: `http://10.210.152.186:8090`,
-        target: `http://10.210.177.101:8090`,
+        //target: `http://10.210.177.101:8090`,
+        target: `http://10.36.165.60:8090,`,
 
         secure: false, // 如果是https接口，需要配置这个参数
         changeOrigin: true, //是否跨域
@@ -59,14 +60,14 @@ module.exports = {
       },
       // 新增对 /app 开头接口的拦截
       '/app': {
-        // target: `http://10.36.165.60:8090`,
-        target: `http://10.210.177.101:8090`,
+        target: `http://10.36.165.60:8090`,
+        //target: `http://10.210.177.101:8090`,
         changeOrigin: true,
         secure: false
       },
       '/bu': {
-        // target: `http://10.36.165.60:8090`,
-        target: `http://10.210.177.101:8090`,
+        target: `http://10.36.165.60:8090`,
+        //target: `http://10.210.177.101:8090`,
         changeOrigin: true,
         secure: false
       }
